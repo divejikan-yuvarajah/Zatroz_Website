@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import type { PublicBusinessNeed } from "@/content/business-needs";
 import { ButtonLink } from "@/components/ui/button-link";
 import { TextLink } from "@/components/ui/text-link";
@@ -18,7 +19,18 @@ function getServerSnapshot() {
   return false;
 }
 
-function NeedDetail({
+function CheckBadge() {
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-bold text-white"
+    >
+      ✓
+    </span>
+  );
+}
+
+function NeedSplitView({
   need,
   headingId,
 }: {
@@ -26,64 +38,137 @@ function NeedDetail({
   headingId: string;
 }) {
   return (
-    <div className="min-w-0">
-      <h3 id={headingId} className="ds-h3 m-0">
-        {need.title}
-      </h3>
-      <p className="mt-3 m-0 text-text-body">{need.explanation}</p>
-      <p className="mt-4 m-0 text-text-body">
-        <span className="font-medium text-ink">Typical deliverable. </span>
-        {need.deliverable}
-      </p>
-
-      {need.services.length > 0 ? (
-        <div className="mt-6">
-          <p className="m-0 text-sm font-semibold text-ink">Related services</p>
-          <ul className="mt-3 list-none space-y-3 p-0">
-            {need.services.map((service) => (
-              <li key={service.id} className="min-w-0">
-                {service.href ? (
-                  <TextLink href={service.href}>{service.title}</TextLink>
-                ) : (
-                  <p className="m-0 font-medium text-ink">{service.title}</p>
-                )}
-                <p className="mt-1 m-0 text-sm text-text-body">
-                  {service.summary}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      {need.relatedWork.length > 0 ? (
-        <div className="mt-6">
-          <p className="m-0 text-sm font-semibold text-ink">Related work</p>
-          <ul className="mt-3 list-none space-y-2 p-0">
-            {need.relatedWork.map((work) => (
-              <li key={work.id} className="text-sm text-text-body">
-                {work.href ? (
-                  <TextLink href={work.href}>{work.title}</TextLink>
-                ) : (
-                  <span className="font-medium text-ink">{work.title}</span>
-                )}
-                <span className="text-text-muted">
-                  {" "}
-                  · {work.workStatusLabel}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      {need.action ? (
-        <p className="mt-6 m-0">
-          <ButtonLink href={need.action.href} className="w-full sm:w-auto">
-            {need.action.label}
-          </ButtonLink>
+    <div className="grid grid-cols-1 items-center gap-8 pt-6 text-left lg:grid-cols-12 lg:gap-10">
+      {/* Left 5 Columns: Business Need Narrative & Deliverable */}
+      <div className="min-w-0 space-y-5 lg:col-span-5">
+        <span className="t-eyebrow">
+          Business Need {String(need.number).padStart(2, "0")}
+        </span>
+        <h3
+          id={headingId}
+          className="m-0 text-2xl font-extrabold tracking-[-0.025em] text-ink sm:text-3xl"
+        >
+          {need.title}
+        </h3>
+        <p className="m-0 text-base leading-relaxed text-text-body">
+          {need.explanation}
         </p>
-      ) : null}
+
+        <div className="rounded-lg border border-border-subtle bg-surface p-4 shadow-soft">
+          <div className="flex items-start gap-3">
+            <CheckBadge />
+            <div className="min-w-0">
+              <p className="m-0 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+                Typical Deliverable
+              </p>
+              <p className="mt-1 m-0 text-sm font-semibold text-ink">
+                {need.deliverable}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {need.relatedWork.length > 0 ? (
+          <div className="rounded-lg border border-border-subtle bg-surface p-4">
+            <p className="m-0 font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+              Related Work
+            </p>
+            <ul className="mt-2.5 list-none space-y-2 p-0">
+              {need.relatedWork.map((work) => (
+                <li key={work.id} className="text-sm text-text-body">
+                  {work.href ? (
+                    <TextLink href={work.href}>{work.title}</TextLink>
+                  ) : (
+                    <span className="font-semibold text-ink">{work.title}</span>
+                  )}
+                  <span className="text-text-muted">
+                    {" "}
+                    · {work.workStatusLabel}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        {need.action ? (
+          <div className="pt-1">
+            <ButtonLink href={need.action.href} className="w-full sm:w-auto">
+              {need.action.label}
+            </ButtonLink>
+          </div>
+        ) : null}
+      </div>
+
+      {/* Right 7 Columns: Studio-Framed Matched Service Capability Cards */}
+      <div className="min-w-0 lg:col-span-7">
+        <div className="rounded-xl border border-border-subtle bg-surface p-5 shadow-card sm:p-7">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-4">
+            <div>
+              <p className="m-0 font-mono text-xs font-bold text-ink uppercase">
+                Matched Studio Capabilities
+              </p>
+              <p className="mt-0.5 m-0 text-xs text-text-muted">
+                Scoped services commonly paired with “{need.title}”
+              </p>
+            </div>
+            <span className="rounded-full border border-brand-border bg-brand-soft px-3 py-1 font-mono text-[11px] font-semibold text-brand-strong">
+              {need.services.length}{" "}
+              {need.services.length === 1 ? "Service" : "Services"}
+            </span>
+          </div>
+
+          {need.services.length > 0 ? (
+            <ul
+              className={cn(
+                "m-0 grid list-none gap-4 p-0",
+                need.services.length >= 2 ? "sm:grid-cols-2" : "grid-cols-1",
+              )}
+            >
+              {need.services.map((service, index) => (
+                <li
+                  key={service.id}
+                  className="ds-transition flex min-w-0 flex-col justify-between rounded-lg border border-border-subtle bg-surface-muted p-5 hover:border-brand-border-hover hover:bg-surface"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex size-9 items-center justify-center rounded-sm border border-brand-border bg-brand-tint font-mono text-xs font-bold text-brand-strong">
+                        0{index + 1}
+                      </span>
+                      <span className="rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[10px] font-medium text-text-muted">
+                        Capability
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 m-0 text-base font-bold tracking-tight text-ink">
+                      {service.title}
+                    </h4>
+                    <p className="mt-2 m-0 text-sm leading-relaxed text-text-body">
+                      {service.summary}
+                    </p>
+                  </div>
+
+                  {service.href ? (
+                    <div className="mt-5 border-t border-border-subtle pt-3.5">
+                      <Link
+                        href={service.href}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-strong no-underline transition-colors hover:text-ink"
+                      >
+                        <span>Explore {service.title}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="m-0 text-sm text-text-muted">
+              Service summaries appear here once approved.
+            </p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -95,9 +180,7 @@ export type ServiceExplorerPanelProps = {
 };
 
 /**
- * Disclosure-based business-need explorer.
- * One open panel at a time; mobile keeps detail under the trigger;
- * desktop places the open panel in a side column without a second widget.
+ * SEYVIXA-style centered Pill Tab Switcher + 12-column capability split.
  */
 export function ServiceExplorerPanel({
   needs,
@@ -109,97 +192,88 @@ export function ServiceExplorerPanel({
     getClientSnapshot,
     getServerSnapshot,
   );
-  const [openId, setOpenId] = useState<string | null>(defaultNeedId);
+  const [selectedId, setSelectedId] = useState<string>(defaultNeedId);
 
   const defaultNeed =
     needs.find((need) => need.id === defaultNeedId) ?? needs[0]!;
-
-  function toggleNeed(id: string) {
-    setOpenId((current) => (current === id ? null : id));
-  }
+  const activeNeed =
+    needs.find((need) => need.id === selectedId) ?? defaultNeed;
 
   if (!ready) {
     return (
       <div className="min-w-0">
-        <ol className="m-0 list-none space-y-3 p-0">
-          {needs.map((need) => (
-            <li
-              key={need.id}
-              className="border-b border-border-subtle pb-3 text-base font-semibold text-ink last:border-b-0"
-            >
-              <span className="text-text-muted">{need.number}. </span>
-              {need.title}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-8 border-t border-border-subtle pt-8">
-          <NeedDetail
-            need={defaultNeed}
-            headingId={`${idPrefix}${defaultNeed.id}-static-heading`}
-          />
+        <div className="flex justify-center">
+          <ul className="m-0 inline-flex list-none flex-wrap justify-center gap-1.5 rounded-md border border-border-subtle bg-surface-subtle p-1.5">
+            {needs.map((need) => (
+              <li
+                key={need.id}
+                className={cn(
+                  "rounded-sm px-4 py-2 text-xs font-semibold",
+                  need.id === defaultNeed.id
+                    ? "bg-surface text-ink shadow-soft"
+                    : "text-text-muted",
+                )}
+              >
+                {need.number}. {need.title}
+              </li>
+            ))}
+          </ul>
         </div>
+        <NeedSplitView
+          need={defaultNeed}
+          headingId={`${idPrefix}${defaultNeed.id}-static-heading`}
+        />
       </div>
     );
   }
 
+  const panelId = `${idPrefix}${activeNeed.id}-panel`;
+  const headingId = `${idPrefix}${activeNeed.id}-heading`;
+
   return (
-    <div
-      className={cn(
-        "min-w-0",
-        "lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-12 lg:gap-y-0",
-      )}
-    >
-      {needs.map((need) => {
-        const expanded = openId === need.id;
-        const panelId = `${idPrefix}${need.id}-panel`;
-        const headingId = `${idPrefix}${need.id}-heading`;
-
-        return (
-          <div key={need.id} className="contents">
-            <button
-              type="button"
-              aria-expanded={expanded}
-              aria-controls={panelId}
-              onClick={() => toggleNeed(need.id)}
-              className={cn(
-                "flex min-h-14 w-full items-center gap-4 border-b border-border-subtle px-1 py-4 text-left",
-                "lg:col-start-1",
-                expanded
-                  ? "border-l-4 border-l-ink bg-surface-muted pl-3 font-semibold text-ink"
-                  : "border-l-4 border-l-transparent text-ink hover:bg-surface-muted/60",
-              )}
-            >
-              <span
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-sm bg-surface text-sm font-semibold text-ink ring-1 ring-inset ring-border-control"
-                aria-hidden="true"
+    <div className="min-w-0">
+      {/* SEYVIXA Pill Tab Switcher */}
+      <div className="flex justify-center">
+        <div
+          role="group"
+          aria-label="Business needs"
+          className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-md border border-border-subtle bg-surface-subtle p-1.5 shadow-soft"
+        >
+          {needs.map((need) => {
+            const active = need.id === activeNeed.id;
+            return (
+              <button
+                key={need.id}
+                type="button"
+                aria-pressed={active}
+                aria-controls={panelId}
+                onClick={() => setSelectedId(need.id)}
+                className={cn(
+                  "ds-transition inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-sm px-3.5 py-2 text-xs font-semibold sm:px-5 sm:text-sm",
+                  active
+                    ? "bg-surface text-ink shadow-soft"
+                    : "bg-transparent text-text-muted hover:text-ink",
+                )}
               >
-                {need.number}
-              </span>
-              <span className="min-w-0 flex-1 text-base">{need.title}</span>
-              <span className="shrink-0 text-sm font-medium text-text-muted">
-                {expanded ? "Open" : "View"}
-              </span>
-            </button>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "font-mono text-[11px]",
+                    active ? "text-brand-strong" : "text-text-muted",
+                  )}
+                >
+                  0{need.number}
+                </span>
+                <span>{need.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-            <div
-              id={panelId}
-              role="region"
-              aria-labelledby={headingId}
-              hidden={!expanded}
-              className={cn(
-                "min-w-0 border-b border-border-subtle py-6 lg:border-b-0 lg:py-0",
-                expanded
-                  ? "lg:col-start-2 lg:row-start-1 lg:row-end-[-1] lg:self-start lg:sticky lg:top-28"
-                  : null,
-              )}
-            >
-              {expanded ? (
-                <NeedDetail need={need} headingId={headingId} />
-              ) : null}
-            </div>
-          </div>
-        );
-      })}
+      <div id={panelId} role="region" aria-labelledby={headingId}>
+        <NeedSplitView need={activeNeed} headingId={headingId} />
+      </div>
     </div>
   );
 }

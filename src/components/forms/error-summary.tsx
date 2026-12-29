@@ -46,16 +46,20 @@ export function ErrorSummary({
       role="group"
       tabIndex={-1}
       aria-labelledby={headingId}
-      className="rounded-md border border-error bg-error-soft p-4 text-error focus:outline focus:outline-[3px] focus:outline-offset-[3px] focus:[outline-color:var(--ink)]"
+      className="rounded-lg border border-error bg-error-soft p-5 text-error shadow-soft focus:outline focus:outline-[2.5px] focus:outline-offset-[3px] focus:[outline-color:var(--error)]"
     >
-      <h3 id={headingId} className="m-0 text-ink">
+      <p className="m-0 font-mono text-[11px] font-bold tracking-wider text-error uppercase">
+        Validation Summary
+      </p>
+      <h3 id={headingId} className="mt-1 m-0 text-base font-bold text-ink">
         {heading}
       </h3>
-      <ul className="mt-3 list-disc space-y-2 pl-5">
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
         {errors.map((item) => (
           <li key={item.id}>
             <TextLink
               href={`#${item.id}`}
+              className="text-error hover:text-ink"
               onClick={(event) => focusControl(item.id, event)}
             >
               {item.message}

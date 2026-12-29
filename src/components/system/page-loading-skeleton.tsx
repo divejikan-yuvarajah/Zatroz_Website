@@ -6,7 +6,7 @@ function SkeletonBlock({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-sm bg-surface-muted motion-reduce:animate-none",
+        "animate-pulse rounded-md bg-surface-subtle motion-reduce:animate-none",
         className,
       )}
       aria-hidden="true"
@@ -29,21 +29,21 @@ export function PageLoadingSkeleton({
     <Section
       as="section"
       surface="light"
-      className={className}
+      className={cn("bg-grid-pattern", className)}
       aria-busy="true"
     >
       <Container>
         <p className="sr-only" role="status">
           {label}
         </p>
-        <SkeletonBlock className="h-4 w-40" />
-        <SkeletonBlock className="mt-8 h-10 w-3/4 max-w-md" />
+        <SkeletonBlock className="h-6 w-36 rounded-full" />
+        <SkeletonBlock className="mt-6 h-12 w-3/4 max-w-lg" />
         <SkeletonBlock className="mt-4 h-4 w-full max-w-reading" />
         <SkeletonBlock className="mt-2 h-4 w-5/6 max-w-reading" />
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <SkeletonBlock className="h-48 w-full" />
-          <SkeletonBlock className="h-48 w-full" />
-          <SkeletonBlock className="h-48 w-full" />
+        <div className="mt-12 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          <SkeletonBlock className="h-60 w-full rounded-xl border border-border-subtle" />
+          <SkeletonBlock className="h-60 w-full rounded-xl border border-border-subtle" />
+          <SkeletonBlock className="h-60 w-full rounded-xl border border-border-subtle" />
         </div>
       </Container>
     </Section>

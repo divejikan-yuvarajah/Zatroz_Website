@@ -1,8 +1,8 @@
 import Image from "next/image";
+import { BrandMark } from "@/components/layout/home-link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
 import type { PublicHomePeople, PublicPerson } from "@/content/people";
 import { cn } from "@/lib/cn";
@@ -27,9 +27,12 @@ function PersonProfile({
   const titleId = `${idPrefix}${person.id}-name`;
 
   return (
-    <article aria-labelledby={titleId} className="min-w-0 max-w-reading">
+    <article
+      aria-labelledby={titleId}
+      className="ds-transition min-w-0 rounded-xl border border-border-subtle bg-surface p-6 shadow-card hover:border-brand-border-hover"
+    >
       {person.portrait ? (
-        <div className="overflow-hidden rounded-md border border-border-subtle bg-surface-muted">
+        <div className="mb-4 overflow-hidden rounded-lg border border-border-subtle bg-surface-muted">
           <Image
             src={person.portrait.src}
             alt={person.portrait.alt}
@@ -41,15 +44,17 @@ function PersonProfile({
           />
         </div>
       ) : null}
-      <HeadingTag id={titleId} className="ds-h3 mt-4 m-0">
+      <HeadingTag id={titleId} className="ds-h3 m-0">
         {person.displayName}
       </HeadingTag>
-      <p className="mt-1 m-0 text-sm font-medium text-text-muted">
+      <p className="mt-1 m-0 font-mono text-xs font-semibold text-brand-strong uppercase">
         {person.role}
       </p>
-      <p className="mt-3 m-0 text-text-body">{person.bio}</p>
+      <p className="mt-3 m-0 text-sm leading-relaxed text-text-body">
+        {person.bio}
+      </p>
       {person.links.length > 0 ? (
-        <ul className="mt-3 list-none space-y-1 p-0">
+        <ul className="mt-4 list-none space-y-1.5 border-t border-border-subtle pt-3 p-0 text-sm">
           {person.links.map((link) => (
             <li key={`${person.id}-${link.href}`}>
               <TextLink href={link.href} newTab>
@@ -64,8 +69,8 @@ function PersonProfile({
 }
 
 /**
- * Homepage people / company introduction.
- * Server-rendered; layout follows available approved assets honestly.
+ * SEYVIXA UserStoriesSection-inspired bento layout for studio introduction
+ * and working principles. Honest to available approved assets.
  */
 export function HomeTeam({
   people,
@@ -73,6 +78,7 @@ export function HomeTeam({
   idPrefix = "",
   className,
 }: HomeTeamProps) {
+  const HeadingTag = headingLevel === 1 ? "h1" : "h2";
   const headingId = `${idPrefix}${people.id}-heading`;
   const sectionId = `${idPrefix}${people.id}`;
   const showProfiles = people.people.length > 0;
@@ -87,56 +93,84 @@ export function HomeTeam({
       className={cn(className)}
     >
       <Container>
-        <div
-          className={cn(
-            "grid items-start gap-12",
-            showTeamPhoto || showProfiles ? "lg:grid-cols-2 lg:gap-16" : null,
-          )}
-        >
-          <div className="min-w-0 max-w-reading">
-            <SectionHeading
-              level={headingLevel}
-              visualLevel={2}
-              id={headingId}
-              description={people.companyIntro}
-            >
-              {people.heading}
-            </SectionHeading>
-            <p className="mt-4 text-text-body">{people.communicationNote}</p>
+        <div className="space-y-6">
+          {/* Top Large 12-Column Studio Card (matching SEYVIXA UserStoriesSection) */}
+          <div className="grid grid-cols-1 items-center gap-8 rounded-xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8 lg:grid-cols-12 lg:p-12">
+            <div className="space-y-5 border-b border-border-subtle pb-6 lg:col-span-4 lg:border-r lg:border-b-0 lg:pr-8 lg:pb-0">
+              <span className="t-eyebrow">Studio &amp; Principles</span>
+              <HeadingTag id={headingId} className="ds-h2 m-0">
+                {people.heading}
+              </HeadingTag>
 
-            {people.principles.length > 0 ? (
-              <ul className="mt-8 list-none space-y-5 p-0">
-                {people.principles.map((principle) => (
-                  <li key={principle.id} className="min-w-0">
-                    <p className="m-0 text-base font-semibold text-ink">
-                      {principle.title}
-                    </p>
-                    <p className="mt-1 m-0 text-sm text-text-body">
-                      {principle.description}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+              <div className="flex items-center gap-3 pt-1">
+                <BrandMark size="lg" />
+                <div>
+                  <p className="m-0 text-sm font-bold text-ink">
+                    Zatroz Software Studio
+                  </p>
+                  <p className="m-0 text-xs text-text-muted">
+                    Direct builder collaboration
+                  </p>
+                </div>
+              </div>
+            </div>
 
-            {people.action ? (
-              <p className="mt-8 m-0">
-                <ButtonLink href={people.action.href} variant="secondary">
-                  {people.action.label}
-                </ButtonLink>
+            <div className="min-w-0 space-y-4 lg:col-span-8 lg:pl-4">
+              <p className="m-0 text-lg font-medium leading-relaxed text-ink">
+                {people.companyIntro}
               </p>
-            ) : null}
+              <p className="m-0 text-base leading-relaxed text-text-body">
+                {people.communicationNote}
+              </p>
+
+              {people.action ? (
+                <div className="pt-2">
+                  <ButtonLink href={people.action.href} variant="secondary">
+                    {people.action.label}
+                  </ButtonLink>
+                </div>
+              ) : null}
+            </div>
           </div>
 
+          {/* 3 Side-by-Side Working Principle Cards */}
+          {people.principles.length > 0 ? (
+            <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
+              {people.principles.map((principle, index) => (
+                <li
+                  key={principle.id}
+                  className="ds-transition flex flex-col justify-between rounded-xl border border-border-subtle bg-surface p-7 shadow-card hover:border-brand-border-hover"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex size-9 items-center justify-center rounded-sm border border-brand-border bg-brand-tint font-mono text-xs font-bold text-brand-strong">
+                        0{index + 1}
+                      </span>
+                      <span className="font-mono text-[10px] font-semibold tracking-wider text-text-muted uppercase">
+                        Principle
+                      </span>
+                    </div>
+                    <h3 className="mt-4 m-0 text-lg font-bold tracking-tight text-ink">
+                      {principle.title}
+                    </h3>
+                    <p className="mt-2 m-0 text-sm leading-relaxed text-text-body">
+                      {principle.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
           {showTeamPhoto && people.teamPhoto ? (
-            <figure className="m-0 min-w-0">
-              <div className="overflow-hidden rounded-md border border-border-subtle bg-surface">
+            <figure className="m-0 overflow-hidden rounded-xl border border-border-subtle bg-surface p-4 shadow-card">
+              <div className="overflow-hidden rounded-lg border border-border-subtle">
                 <Image
                   src={people.teamPhoto.src}
                   alt={people.teamPhoto.alt}
                   width={people.teamPhoto.width}
                   height={people.teamPhoto.height}
-                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  sizes="100vw"
                   className="h-auto w-full object-cover object-center"
                   unoptimized={people.teamPhoto.src
                     .toLowerCase()
@@ -144,18 +178,20 @@ export function HomeTeam({
                 />
               </div>
               {people.teamPhoto.caption ? (
-                <figcaption className="mt-3 text-sm text-text-muted">
+                <figcaption className="mt-3 text-xs text-text-muted">
                   {people.teamPhoto.caption}
                 </figcaption>
               ) : null}
             </figure>
           ) : null}
 
-          {showProfiles && !showTeamPhoto ? (
+          {showProfiles ? (
             <div
               className={cn(
-                "min-w-0",
-                people.people.length > 1 ? "grid gap-10 sm:grid-cols-2" : null,
+                "grid gap-6 pt-2",
+                people.people.length > 1
+                  ? "sm:grid-cols-2 lg:grid-cols-3"
+                  : "max-w-md",
               )}
             >
               {people.people.map((person) => (
@@ -169,19 +205,6 @@ export function HomeTeam({
             </div>
           ) : null}
         </div>
-
-        {showProfiles && showTeamPhoto ? (
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {people.people.map((person) => (
-              <PersonProfile
-                key={person.id}
-                person={person}
-                headingLevel={3}
-                idPrefix={idPrefix}
-              />
-            ))}
-          </div>
-        ) : null}
       </Container>
     </Section>
   );

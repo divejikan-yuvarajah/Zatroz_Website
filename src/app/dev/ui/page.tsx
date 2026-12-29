@@ -174,8 +174,8 @@ export default function DevUiPage() {
           <section className="mt-section" aria-labelledby="type-heading">
             <h2 id="type-heading">Typography</h2>
             <p className="ds-support mt-2">
-              One family (Manrope, with a system fallback). Heading size is
-              visual; HTML level stays semantic.
+              Enterprise pair (Inter display/body + JetBrains Mono technical
+              eyebrows). Heading size is visual; HTML level stays semantic.
             </p>
             <div className="mt-6 space-y-6">
               <div>

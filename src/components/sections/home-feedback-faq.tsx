@@ -25,23 +25,27 @@ function FeedbackBlock({
 }) {
   if (feedback.kind === "project-lesson") {
     return (
-      <figure className="m-0 max-w-reading border-l-2 border-ink pl-5">
-        <p className="m-0 text-sm font-medium text-text-muted">Zatroz lesson</p>
-        <blockquote id={quoteId} className="mt-2 m-0">
-          <p className="m-0 text-lg text-ink text-wrap">{feedback.quote}</p>
+      <figure className="m-0 rounded-xl border border-brand-border bg-brand-soft/50 p-6">
+        <p className="t-eyebrow m-0">Zatroz Lesson</p>
+        <blockquote id={quoteId} className="mt-2.5 m-0">
+          <p className="m-0 text-base font-medium leading-relaxed text-ink text-wrap">
+            {feedback.quote}
+          </p>
         </blockquote>
       </figure>
     );
   }
 
   return (
-    <figure className="m-0 max-w-reading border-l-2 border-ink pl-5">
+    <figure className="m-0 rounded-xl border border-border-subtle bg-surface-muted p-6 shadow-soft">
       <blockquote id={quoteId} className="m-0">
-        <p className="m-0 text-lg text-ink text-wrap">“{feedback.quote}”</p>
+        <p className="m-0 text-base font-medium leading-relaxed text-ink text-wrap">
+          “{feedback.quote}”
+        </p>
       </blockquote>
-      <figcaption className="mt-3 text-sm text-text-muted">
+      <figcaption className="mt-4 border-t border-border-subtle pt-3 text-xs text-text-muted">
         {feedback.attribution ? (
-          <span className="font-medium text-ink">{feedback.attribution}</span>
+          <span className="font-bold text-ink">{feedback.attribution}</span>
         ) : null}
         {feedback.roleOrCompany ? (
           <>
@@ -80,12 +84,13 @@ export function HomeFeedbackFaq({
       className={cn(className)}
     >
       <Container>
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0 max-w-reading">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 lg:col-span-5 lg:sticky lg:top-28">
             <SectionHeading
               level={headingLevel}
               visualLevel={2}
               id={headingId}
+              eyebrow="Buying Questions"
               description={questions.supporting}
             >
               {questions.heading}
@@ -110,7 +115,7 @@ export function HomeFeedbackFaq({
           </div>
 
           {questions.faqs.length > 0 ? (
-            <div className="min-w-0">
+            <div className="min-w-0 space-y-3 lg:col-span-7">
               {questions.faqs.map((faq) => (
                 <FaqDisclosure
                   key={faq.id}

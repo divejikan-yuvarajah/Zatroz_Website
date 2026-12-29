@@ -38,9 +38,23 @@ export function ButtonLink({
     <>
       <span className="max-w-full break-words">{children}</span>
       {opensInNewTab ? (
-        <span className="text-sm font-normal text-inherit">
-          (opens in a new tab)
-        </span>
+        <>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            fill="none"
+            className="size-3.5 shrink-0 opacity-75"
+          >
+            <path
+              d="M5 11L11 5M11 5H6M11 5V10"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
       ) : null}
     </>
   );

@@ -66,7 +66,7 @@ function SpecimenFrame({
   return (
     <div>
       <h3>{title}</h3>
-      <div className="mt-4 overflow-hidden rounded-md border border-border-subtle bg-ink">
+      <div className="mt-4 overflow-hidden rounded-lg border border-border-subtle bg-surface shadow-soft">
         {children}
       </div>
     </div>
@@ -84,7 +84,7 @@ export function FooterSpecimen() {
           here as if confirmed for layout checks; the live footer omits them
           until founders mark them confirmed.
         </p>
-        <div className="mt-4 overflow-hidden rounded-md border border-border-subtle bg-ink">
+        <div className="mt-4 overflow-hidden rounded-lg border border-border-subtle bg-surface shadow-soft">
           <div className="px-gutter">
             <SiteFooterContent
               idPrefix="gallery-footer-complete"

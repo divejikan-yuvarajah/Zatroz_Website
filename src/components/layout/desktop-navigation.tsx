@@ -34,25 +34,28 @@ export function DesktopNavigation({
   }
 
   return (
-    <nav aria-label="Primary" className={className}>
-      <ul className="flex list-none flex-wrap items-center gap-1 p-0">
-        {hasServices && services ? (
-          <li className="min-w-0">
-            <ServicesDisclosure
-              idPrefix={idPrefix}
-              pathname={pathname}
-              overview={services.overview}
-              categories={services.categories}
-            />
-          </li>
-        ) : null}
-        {items.map((item) => (
-          <li key={item.id} className="min-w-0">
-            <HeaderNavLink item={item} pathname={pathname} />
-          </li>
-        ))}
+    <nav aria-label="Primary" className={cn("min-w-0", className)}>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <ul className="m-0 flex list-none flex-wrap items-center gap-1 p-0">
+          {hasServices && services ? (
+            <li className="min-w-0">
+              <ServicesDisclosure
+                idPrefix={idPrefix}
+                pathname={pathname}
+                overview={services.overview}
+                categories={services.categories}
+              />
+            </li>
+          ) : null}
+          {items.map((item) => (
+            <li key={item.id} className="min-w-0">
+              <HeaderNavLink item={item} pathname={pathname} />
+            </li>
+          ))}
+        </ul>
+
         {cta ? (
-          <li className={cn("min-w-0", "lg:ml-2")}>
+          <div className="flex items-center gap-3">
             {cta.implemented ? (
               <ButtonLink href={cta.path} size="compact">
                 {cta.label}
@@ -60,9 +63,9 @@ export function DesktopNavigation({
             ) : (
               <PlannedNavLabel label={cta.label} />
             )}
-          </li>
+          </div>
         ) : null}
-      </ul>
+      </div>
     </nav>
   );
 }

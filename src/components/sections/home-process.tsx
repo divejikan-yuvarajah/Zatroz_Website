@@ -13,7 +13,8 @@ export type HomeProcessProps = {
 };
 
 /**
- * Calm homepage delivery process. All steps visible — no interaction required.
+ * SEYVIXA CoreFeatures-style numbered bento process grid.
+ * All steps visible — no interaction required.
  */
 export function HomeProcess({
   process,
@@ -33,12 +34,13 @@ export function HomeProcess({
       className={cn(className)}
     >
       <Container>
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="min-w-0 max-w-reading">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 lg:col-span-4 lg:sticky lg:top-28">
             <SectionHeading
               level={headingLevel}
               visualLevel={2}
               id={headingId}
+              eyebrow="Delivery Process"
               description={process.supporting}
             >
               {process.heading}
@@ -52,37 +54,49 @@ export function HomeProcess({
             ) : null}
           </div>
 
-          <ol className="m-0 list-none space-y-0 p-0">
-            {process.steps.map((step, index) => {
+          <ol className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:col-span-8">
+            {process.steps.map((step) => {
               const stepHeadingId = `${idPrefix}${step.id}-title`;
-              const isLast = index === process.steps.length - 1;
 
               return (
-                <li key={step.id} className="min-w-0">
-                  <article aria-labelledby={stepHeadingId} className="min-w-0">
-                    <p className="m-0 text-sm font-medium text-text-muted">
-                      Step {step.number}
-                    </p>
-                    <h3 id={stepHeadingId} className="ds-h3 mt-1 m-0">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 m-0 text-text-body">
-                      {step.description}
-                    </p>
-                    <p className="mt-3 m-0 text-sm text-text-body">
-                      <span className="font-semibold text-ink">
-                        You leave with.{" "}
-                      </span>
-                      {step.customerOutput}
-                    </p>
-                  </article>
+                <li key={step.id} className="min-w-0 flex">
+                  <article
+                    aria-labelledby={stepHeadingId}
+                    className="ds-transition flex w-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-7 shadow-card hover:border-brand-border-hover"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex size-10 items-center justify-center rounded-sm border border-brand-border bg-brand-tint font-mono text-xs font-extrabold text-brand-strong">
+                          0{step.number}
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold tracking-wider text-text-muted uppercase">
+                          Step 0{step.number}
+                        </span>
+                      </div>
 
-                  {!isLast ? (
-                    <div
-                      className="my-6 h-px w-full bg-border-subtle"
-                      aria-hidden="true"
-                    />
-                  ) : null}
+                      <h3 id={stepHeadingId} className="ds-h3 mt-5 m-0">
+                        {step.title}
+                      </h3>
+                      <p className="mt-3 m-0 text-sm leading-relaxed text-text-body">
+                        {step.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex items-start gap-2.5 border-t border-border-subtle pt-4 text-xs text-text-body">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-ink text-[9px] font-bold text-white"
+                      >
+                        ✓
+                      </span>
+                      <p className="m-0">
+                        <span className="font-bold text-ink">
+                          You leave with:{" "}
+                        </span>
+                        {step.customerOutput}
+                      </p>
+                    </div>
+                  </article>
                 </li>
               );
             })}

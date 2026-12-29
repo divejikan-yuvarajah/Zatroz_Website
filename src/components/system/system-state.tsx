@@ -52,47 +52,51 @@ export function SystemState({
       as="section"
       surface="light"
       aria-labelledby={headingId}
-      className={cn(className)}
+      className={cn("bg-grid-pattern", className)}
     >
       <Container width="reading">
-        <SectionHeading
-          level={headingLevel}
-          visualLevel={1}
-          id={headingId}
-          description={description}
-        >
-          {title}
-        </SectionHeading>
+        <div className="rounded-xl border border-border-subtle bg-surface p-8 shadow-card sm:p-10">
+          <SectionHeading
+            level={headingLevel}
+            visualLevel={2}
+            id={headingId}
+            eyebrow="System Status"
+            description={description}
+          >
+            {title}
+          </SectionHeading>
 
-        {digest ? (
-          <p className="mt-4 m-0 text-sm text-text-muted">
-            Reference: <code className="text-ink">{digest}</code>
-          </p>
-        ) : null}
+          {digest ? (
+            <p className="mt-4 m-0 rounded-sm border border-border-subtle bg-surface-muted px-3 py-2 font-mono text-xs text-text-muted">
+              Reference:{" "}
+              <code className="font-semibold text-ink">{digest}</code>
+            </p>
+          ) : null}
 
-        <div className="mt-8 flex flex-wrap gap-3">
-          {onRetry ? (
-            <Button type="button" variant="primary" onClick={onRetry}>
-              {retryLabel}
-            </Button>
-          ) : null}
-          {primaryAction ? (
-            <ButtonLink
-              href={primaryAction.href}
-              variant={primaryAction.variant ?? "primary"}
-            >
-              {primaryAction.label}
-            </ButtonLink>
-          ) : null}
-          {secondaryActions.map((action) => (
-            <ButtonLink
-              key={action.href + action.label}
-              href={action.href}
-              variant={action.variant ?? "secondary"}
-            >
-              {action.label}
-            </ButtonLink>
-          ))}
+          <div className="mt-8 flex flex-wrap gap-3">
+            {onRetry ? (
+              <Button type="button" variant="primary" onClick={onRetry}>
+                {retryLabel}
+              </Button>
+            ) : null}
+            {primaryAction ? (
+              <ButtonLink
+                href={primaryAction.href}
+                variant={primaryAction.variant ?? "primary"}
+              >
+                {primaryAction.label}
+              </ButtonLink>
+            ) : null}
+            {secondaryActions.map((action) => (
+              <ButtonLink
+                key={action.href + action.label}
+                href={action.href}
+                variant={action.variant ?? "secondary"}
+              >
+                {action.label}
+              </ButtonLink>
+            ))}
+          </div>
         </div>
       </Container>
     </Section>
@@ -211,12 +215,12 @@ export function InlineUnavailableNotice({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "mt-10 max-w-reading rounded-sm border border-border-subtle bg-surface-muted px-5 py-4",
+        "mt-10 max-w-2xl rounded-xl border border-[#fde68a] bg-warning-soft px-6 py-5 shadow-soft",
         className,
       )}
       role="status"
     >
-      <p className="m-0 font-medium text-ink">
+      <p className="m-0 font-bold text-ink">
         Portfolio temporarily unavailable
       </p>
       <p className="mt-2 m-0 text-sm text-text-body">

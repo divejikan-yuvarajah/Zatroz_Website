@@ -12,7 +12,7 @@ export type WorkFiltersProps = {
 };
 
 /**
- * Native GET filter form for `/work`. Works without JavaScript.
+ * Native GET filter toolbar card for `/work`. Works without JavaScript.
  */
 export function WorkFilters({ list }: WorkFiltersProps) {
   const showService = list.availableServices.length > 1;
@@ -29,12 +29,15 @@ export function WorkFilters({ list }: WorkFiltersProps) {
     <form
       method="get"
       action="/work"
-      className="mt-8 flex flex-col gap-4 border-t border-border-subtle pt-8 sm:flex-row sm:flex-wrap sm:items-end"
+      className="mt-10 flex flex-col gap-4 rounded-xl border border-border-subtle bg-surface-muted p-5 shadow-soft sm:flex-row sm:flex-wrap sm:items-end"
       aria-label="Filter selected work"
     >
       {showService ? (
-        <p className="m-0 min-w-0 w-full flex-1 sm:min-w-[12rem]">
-          <label htmlFor="work-filter-service" className="ds-support block">
+        <p className="m-0 min-w-0 w-full flex-1 sm:min-w-[13rem]">
+          <label
+            htmlFor="work-filter-service"
+            className="block font-mono text-xs font-semibold tracking-wider text-text-muted uppercase"
+          >
             Service
           </label>
           <SelectField
@@ -54,8 +57,11 @@ export function WorkFilters({ list }: WorkFiltersProps) {
       ) : null}
 
       {showStatus ? (
-        <p className="m-0 min-w-0 w-full flex-1 sm:min-w-[12rem]">
-          <label htmlFor="work-filter-status" className="ds-support block">
+        <p className="m-0 min-w-0 w-full flex-1 sm:min-w-[13rem]">
+          <label
+            htmlFor="work-filter-status"
+            className="block font-mono text-xs font-semibold tracking-wider text-text-muted uppercase"
+          >
             Work type
           </label>
           <SelectField
@@ -74,18 +80,17 @@ export function WorkFilters({ list }: WorkFiltersProps) {
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-3">
-        <Button type="submit" variant="secondary">
+      <div className="flex flex-wrap gap-2.5">
+        <Button type="submit" variant="primary" size="compact">
           Apply filters
         </Button>
         {hasActiveFilter ? (
-          <ButtonLink href={clearHref} variant="quiet">
+          <ButtonLink href={clearHref} variant="secondary" size="compact">
             Clear filters
           </ButtonLink>
         ) : null}
       </div>
 
-      {/* Applying filters always restarts at page 1 — omit page from the form. */}
       <p className="sr-only">
         Applying filters shows the first page of matching results. Pagination
         links keep the selected filters.
@@ -123,25 +128,25 @@ export function WorkPagination({ list }: WorkPaginationProps) {
   return (
     <nav
       aria-label="Work results pages"
-      className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6"
+      className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border-subtle bg-surface-muted px-5 py-4"
     >
-      <p className="m-0 text-sm text-text-muted">
+      <p className="m-0 font-mono text-xs font-medium text-text-muted">
         Page {list.page} of {list.pageCount}
       </p>
-      <div className="flex flex-wrap gap-4">
+      <div className="flex flex-wrap gap-4 text-sm">
         {prevHref ? (
           <TextLink href={prevHref} rel="prev">
-            Previous
+            ← Previous
           </TextLink>
         ) : (
-          <span className="text-sm text-text-muted">Previous</span>
+          <span className="text-text-muted/60">← Previous</span>
         )}
         {nextHref ? (
           <TextLink href={nextHref} rel="next">
-            Next
+            Next →
           </TextLink>
         ) : (
-          <span className="text-sm text-text-muted">Next</span>
+          <span className="text-text-muted/60">Next →</span>
         )}
       </div>
     </nav>

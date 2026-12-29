@@ -21,6 +21,7 @@ export type SectionHeadingProps = {
   eyebrow?: string;
   description?: string;
   tone?: "light" | "inverse";
+  align?: "left" | "center";
 } & Omit<ComponentProps<"h2">, "color">;
 
 export function SectionHeading({
@@ -29,6 +30,7 @@ export function SectionHeading({
   eyebrow,
   description,
   tone = "light",
+  align = "left",
   id,
   className,
   children,
@@ -40,17 +42,27 @@ export function SectionHeading({
   const trimmedDescription = description?.trim();
 
   return (
-    <div className="min-w-0 max-w-reading">
+    <div
+      className={cn(
+        "min-w-0 max-w-reading",
+        align === "center" && "mx-auto text-center",
+      )}
+    >
       {trimmedEyebrow ? (
         <p
-          className="ds-support mb-2 font-medium"
-          style={
-            tone === "inverse"
-              ? { color: "var(--text-inverse-muted)" }
-              : undefined
-          }
+          className={cn(
+            "t-eyebrow mb-3 inline-flex items-center gap-2",
+            tone === "inverse" ? "text-brand-on-dark" : "text-brand-strong",
+          )}
         >
-          {trimmedEyebrow}
+          <span
+            aria-hidden="true"
+            className={cn(
+              "size-1.5 rounded-full",
+              tone === "inverse" ? "bg-brand-on-dark" : "bg-brand",
+            )}
+          />
+          <span>{trimmedEyebrow}</span>
         </p>
       ) : null}
       <Tag
@@ -66,7 +78,7 @@ export function SectionHeading({
       {trimmedDescription ? (
         <p
           className={cn(
-            "mt-3",
+            "mt-4 text-[1.0625rem] leading-[1.6]",
             tone === "inverse" ? "text-text-inverse-body" : "text-text-body",
           )}
         >

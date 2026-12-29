@@ -23,7 +23,7 @@ export default async function WorkOpenGraphImage({ params }: OgImageProps) {
   const title = study?.title?.trim() || brand;
   const subtitle = study
     ? "Published project — Zatroz"
-    : "Practical digital solutions for everyday work";
+    : "Websites, applications, business systems, and reviewed automation";
 
   return new ImageResponse(
     <div
@@ -33,7 +33,7 @@ export default async function WorkOpenGraphImage({ params }: OgImageProps) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        backgroundColor: "#F7F5F2",
+        backgroundColor: "#111111",
         padding: "72px 80px",
       }}
     >
@@ -42,6 +42,7 @@ export default async function WorkOpenGraphImage({ params }: OgImageProps) {
           display: "flex",
           width: "120px",
           height: "8px",
+          borderRadius: "999px",
           backgroundColor: "#FF3B10",
         }}
       />
@@ -56,10 +57,10 @@ export default async function WorkOpenGraphImage({ params }: OgImageProps) {
         <div
           style={{
             fontSize: title.length > 48 ? 56 : 72,
-            fontWeight: 700,
-            color: "#111111",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.1,
+            fontWeight: 800,
+            color: "#F7F5F2",
+            letterSpacing: "-0.035em",
+            lineHeight: 1.08,
           }}
         >
           {title}
@@ -68,8 +69,7 @@ export default async function WorkOpenGraphImage({ params }: OgImageProps) {
           style={{
             fontSize: 32,
             fontWeight: 500,
-            color: "#111111",
-            opacity: 0.7,
+            color: "#D6D6D6",
             lineHeight: 1.35,
           }}
         >
@@ -79,10 +79,11 @@ export default async function WorkOpenGraphImage({ params }: OgImageProps) {
       <div
         style={{
           display: "flex",
-          fontSize: 28,
-          fontWeight: 600,
-          color: "#FF3B10",
-          letterSpacing: "0.02em",
+          fontSize: 24,
+          fontWeight: 700,
+          color: "#FF7350",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
         }}
       >
         {brand}

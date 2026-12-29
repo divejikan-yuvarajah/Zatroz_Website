@@ -42,38 +42,42 @@ export function AiAutomationWorkflow() {
         integration. No model API or upload runs on this page.
       </p>
 
-      <ol className="mt-4 list-none space-y-0 p-0">
+      <ol className="mt-5 list-none space-y-3 p-0">
         {steps.map((step, index) => (
-          <li key={step.id} className="relative flex gap-4 pb-6 last:pb-0">
-            {index < steps.length - 1 ? (
-              <span
-                aria-hidden="true"
-                className="absolute top-8 bottom-0 left-[0.95rem] w-px bg-border-subtle"
-              />
-            ) : null}
+          <li
+            key={step.id}
+            className="flex items-start gap-4 rounded-lg border border-border-subtle bg-surface p-4 shadow-soft"
+          >
             <span
               aria-hidden="true"
               className={
                 step.id === "review"
-                  ? "relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-ink"
-                  : "relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full border border-border-control bg-canvas text-sm font-semibold text-ink"
+                  ? "flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-extrabold text-ink"
+                  : "flex size-8 shrink-0 items-center justify-center rounded-full border border-brand-border bg-brand-tint font-mono text-xs font-bold text-brand-strong"
               }
             >
-              {index + 1}
+              0{index + 1}
             </span>
-            <div className="min-w-0 pt-0.5">
-              <p className="m-0 font-semibold text-ink">{step.title}</p>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="m-0 font-bold text-ink">{step.title}</p>
+                {step.id === "review" ? (
+                  <span className="rounded-full border border-brand-border bg-brand-soft px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand-strong uppercase">
+                    Human Checkpoint
+                  </span>
+                ) : null}
+              </div>
               <p className="mt-1 m-0 text-sm text-text-body">{step.detail}</p>
             </div>
           </li>
         ))}
       </ol>
 
-      <div className="mt-2 rounded-md border border-border-subtle bg-surface-muted p-4">
-        <p className="m-0 text-sm font-semibold text-ink">
-          Exception path — missing information
+      <div className="mt-4 rounded-lg border border-[#fde68a] bg-warning-soft p-4">
+        <p className="m-0 font-mono text-xs font-bold tracking-wider text-warning uppercase">
+          Exception Path — Missing Information
         </p>
-        <p className="mt-2 m-0 text-sm text-text-body">
+        <p className="mt-1.5 m-0 text-sm text-text-body">
           If required fields are missing after the check step, the workflow
           stops for a person to request clarification. It does not invent facts
           or grant the system new permissions from the document text.

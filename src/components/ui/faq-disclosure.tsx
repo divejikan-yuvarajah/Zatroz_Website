@@ -24,33 +24,31 @@ export function FaqDisclosure({
     <details
       id={id}
       className={cn(
-        "group border-b border-border-subtle py-4 first:pt-0 last:border-b-0",
+        "ds-transition group rounded-md border border-border-subtle bg-surface px-5 py-4 shadow-soft hover:border-brand-border-hover open:border-brand-border open:shadow-card",
         className,
       )}
     >
       <summary
         className={cn(
-          "flex cursor-pointer list-none items-start justify-between gap-4",
+          "flex cursor-pointer list-none items-center justify-between gap-4",
           "text-left text-base font-semibold text-ink",
-          "rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ink)]",
+          "rounded-sm focus-visible:outline focus-visible:outline-[2.5px] focus-visible:outline-offset-2 focus-visible:[outline-color:var(--ink)]",
           "[&::-webkit-details-marker]:hidden",
         )}
       >
         <span className="min-w-0 flex-1 text-wrap">{question}</span>
         <span
           aria-hidden="true"
-          className="mt-0.5 shrink-0 font-normal text-text-muted group-open:hidden"
+          className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-muted text-sm font-medium text-ink transition-colors group-hover:border-brand-border group-hover:bg-brand-soft group-hover:text-brand-strong group-open:border-brand group-open:bg-brand group-open:text-ink"
         >
-          +
-        </span>
-        <span
-          aria-hidden="true"
-          className="mt-0.5 hidden shrink-0 font-normal text-text-muted group-open:inline"
-        >
-          −
+          <span className="group-open:hidden">+</span>
+          <span className="hidden group-open:inline">−</span>
         </span>
       </summary>
-      <div id={panelId} className="max-w-reading pt-3 pb-1 text-text-body">
+      <div
+        id={panelId}
+        className="mt-3 max-w-reading border-t border-border-subtle pt-3 text-[0.95rem] leading-relaxed text-text-body"
+      >
         {children}
       </div>
     </details>

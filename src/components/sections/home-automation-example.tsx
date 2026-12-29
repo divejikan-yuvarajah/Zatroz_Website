@@ -14,7 +14,7 @@ export type HomeAutomationExampleProps = {
 };
 
 /**
- * Charcoal homepage automation explanation.
+ * SEYVIXA Guardian Execution Console-style dark automation walkthrough.
  * Full workflow is always visible; walkthrough is progressive enhancement.
  */
 export function HomeAutomationExample({
@@ -32,21 +32,31 @@ export function HomeAutomationExample({
       surface="dark"
       id={sectionId}
       aria-labelledby={headingId}
-      className={cn(className)}
+      className={cn("bg-grid-pattern-dark relative overflow-hidden", className)}
     >
       <Container>
-        <SectionHeading
-          level={headingLevel}
-          visualLevel={2}
-          id={headingId}
-          eyebrow={example.workflowLabel}
-          description={example.supporting}
-          tone="inverse"
-        >
-          {example.heading}
-        </SectionHeading>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading
+            level={headingLevel}
+            visualLevel={2}
+            id={headingId}
+            eyebrow={example.workflowLabel}
+            description={example.supporting}
+            tone="inverse"
+          >
+            {example.heading}
+          </SectionHeading>
 
-        <div className="mt-10">
+          {example.action ? (
+            <div className="shrink-0">
+              <ButtonLink href={example.action.href} variant="secondary">
+                {example.action.label}
+              </ButtonLink>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="mt-12">
           <AutomationWorkflowPanel
             stages={example.stages}
             sampleInvoice={example.sampleInvoice}
@@ -54,18 +64,6 @@ export function HomeAutomationExample({
             idPrefix={idPrefix}
           />
         </div>
-
-        {example.action ? (
-          <p className="mt-10 m-0">
-            <ButtonLink
-              href={example.action.href}
-              variant="secondary"
-              className="border-border-inverse bg-transparent text-text-inverse hover:bg-surface-inverse/50"
-            >
-              {example.action.label}
-            </ButtonLink>
-          </p>
-        ) : null}
 
         <noscript>
           <div className="mt-10 max-w-reading border-t border-border-inverse pt-8">

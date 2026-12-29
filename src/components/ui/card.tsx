@@ -20,10 +20,11 @@ export function Card({
     <Tag
       {...props}
       className={cn(
-        "min-w-0 bg-surface text-text-body",
-        padding === "lg" ? "p-8" : "p-6",
-        bordered && "rounded-md border border-border-subtle shadow-soft",
-        !bordered && "rounded-md",
+        "ds-transition min-w-0 bg-surface text-text-body",
+        padding === "lg" ? "p-8 sm:p-10" : "p-6 sm:p-7",
+        bordered &&
+          "rounded-lg border border-border-subtle shadow-card hover:border-brand-border-hover",
+        !bordered && "rounded-lg",
         className,
       )}
     />
