@@ -13,8 +13,8 @@ export type HomeServiceExplorerProps = {
 };
 
 /**
- * Homepage business-needs service explorer.
- * Interactive disclosure is isolated in ServiceExplorerPanel.
+ * SEYVIXA GovernedGovernanceSection-style Pill-Tab Business Needs Explorer.
+ * Interactive pill switcher is isolated in ServiceExplorerPanel.
  */
 export function HomeServiceExplorer({
   explorer,
@@ -38,7 +38,9 @@ export function HomeServiceExplorer({
           level={headingLevel}
           visualLevel={2}
           id={headingId}
+          eyebrow="Business Capabilities"
           description={explorer.supporting}
+          align="center"
         >
           {explorer.heading}
         </SectionHeading>
@@ -52,36 +54,44 @@ export function HomeServiceExplorer({
         </div>
 
         <noscript>
-          <div className="mt-10 space-y-10 border-t border-border-subtle pt-10">
+          <div className="mt-12 space-y-8 border-t border-border-subtle pt-10">
             <p className="m-0 text-sm font-semibold text-ink">
               All business needs (no JavaScript)
             </p>
-            {explorer.needs.map((need) => (
-              <article key={need.id} className="max-w-reading">
-                <h3 className="ds-h3 m-0">
-                  {need.number}. {need.title}
-                </h3>
-                <p className="mt-3 m-0 text-text-body">{need.explanation}</p>
-                <p className="mt-3 m-0 text-text-body">
-                  <span className="font-medium text-ink">
-                    Typical deliverable.{" "}
-                  </span>
-                  {need.deliverable}
-                </p>
-                {need.services.length > 0 ? (
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-text-body">
-                    {need.services.map((service) => (
-                      <li key={service.id}>
-                        <span className="font-medium text-ink">
-                          {service.title}.{" "}
-                        </span>
-                        {service.summary}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </article>
-            ))}
+            <div className="grid gap-6 md:grid-cols-2">
+              {explorer.needs.map((need) => (
+                <article
+                  key={need.id}
+                  className="rounded-xl border border-border-subtle bg-surface p-6 shadow-soft"
+                >
+                  <p className="t-eyebrow m-0">
+                    Need {String(need.number).padStart(2, "0")}
+                  </p>
+                  <h3 className="ds-h3 mt-2 m-0">{need.title}</h3>
+                  <p className="mt-3 m-0 text-sm text-text-body">
+                    {need.explanation}
+                  </p>
+                  <p className="mt-3 m-0 text-sm text-text-body">
+                    <span className="font-semibold text-ink">
+                      Typical deliverable.{" "}
+                    </span>
+                    {need.deliverable}
+                  </p>
+                  {need.services.length > 0 ? (
+                    <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-text-body">
+                      {need.services.map((service) => (
+                        <li key={service.id}>
+                          <span className="font-semibold text-ink">
+                            {service.title}.{" "}
+                          </span>
+                          {service.summary}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              ))}
+            </div>
           </div>
         </noscript>
       </Container>

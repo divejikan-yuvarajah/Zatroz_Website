@@ -61,7 +61,6 @@ function getServerSnapshot() {
 
 /**
  * Local Sales / Inventory / Reporting selector for the business-systems example.
- * Consistent fictional quantities; no database, payment, print, or hardware access.
  */
 export function BusinessOpsPanel() {
   const groupLabelId = useId();
@@ -87,7 +86,7 @@ export function BusinessOpsPanel() {
         <div
           role="group"
           aria-labelledby={groupLabelId}
-          className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap"
+          className="mt-4 inline-flex flex-wrap gap-1 rounded-md border border-border-subtle bg-surface-subtle p-1"
         >
           <p id={groupLabelId} className="sr-only">
             Sample operations views
@@ -104,10 +103,10 @@ export function BusinessOpsPanel() {
                   setStatus(`Showing ${view.label} sample view`);
                 }}
                 className={cn(
-                  "inline-flex min-h-11 w-full items-center justify-center rounded-sm px-3 py-2 text-base font-medium sm:w-auto",
+                  "ds-transition inline-flex min-h-9 cursor-pointer items-center justify-center rounded-sm px-4 py-1.5 text-xs font-semibold",
                   pressed
-                    ? "bg-surface text-ink ring-2 ring-inset ring-ink"
-                    : "bg-transparent text-ink ring-1 ring-inset ring-border-control hover:bg-surface-muted",
+                    ? "bg-surface text-ink shadow-soft"
+                    : "bg-transparent text-text-muted hover:text-ink",
                 )}
               >
                 {view.label}
@@ -121,20 +120,30 @@ export function BusinessOpsPanel() {
         {status}
       </p>
 
-      <div className="mt-4 overflow-hidden rounded-md border border-border-subtle bg-canvas">
-        <div className="border-b border-border-subtle bg-surface-muted px-4 py-2">
-          <p className="m-0 text-xs font-medium text-text-muted">
-            Sample · {selected.label}
+      <div className="mt-4 overflow-hidden rounded-lg border border-border-subtle bg-surface shadow-soft">
+        <div className="border-b border-border-subtle bg-surface-muted px-4 py-2.5">
+          <p className="m-0 font-mono text-xs font-semibold text-brand-strong uppercase">
+            Sample View · {selected.label}
           </p>
         </div>
-        <div className="p-4">
-          <p className="m-0 font-semibold text-ink">{selected.title}</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-text-body">
+        <div className="p-5">
+          <p className="m-0 text-base font-bold text-ink">{selected.title}</p>
+          <ul className="mt-3 list-none space-y-2 p-0 text-sm text-text-body">
             {selected.body.map((line) => (
-              <li key={line}>{line}</li>
+              <li key={line} className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="font-bold text-brand-strong"
+                >
+                  •
+                </span>
+                <span>{line}</span>
+              </li>
             ))}
           </ul>
-          <p className="mt-3 m-0 text-xs text-text-muted">{selected.note}</p>
+          <p className="mt-4 m-0 border-t border-border-subtle pt-3 text-xs text-text-muted">
+            {selected.note}
+          </p>
         </div>
       </div>
 
@@ -142,7 +151,7 @@ export function BusinessOpsPanel() {
         <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm text-text-body">
           {VIEWS.map((view) => (
             <li key={view.id}>
-              <span className="font-medium text-ink">{view.label}: </span>
+              <span className="font-semibold text-ink">{view.label}: </span>
               {view.body.join(" · ")}
             </li>
           ))}

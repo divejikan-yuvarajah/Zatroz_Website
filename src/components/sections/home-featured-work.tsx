@@ -37,7 +37,7 @@ export function HomeFeaturedWork({
   return (
     <Section
       as="section"
-      surface="light"
+      surface="muted"
       id={sectionId}
       aria-labelledby={headingId}
       className={cn(className)}
@@ -47,7 +47,9 @@ export function HomeFeaturedWork({
           level={headingLevel}
           visualLevel={2}
           id={headingId}
+          eyebrow="Selected Work"
           description={selectedWork.supporting}
+          align="center"
         >
           {selectedWork.heading}
         </SectionHeading>
@@ -64,7 +66,7 @@ export function HomeFeaturedWork({
         ) : null}
 
         {count === 2 ? (
-          <RevealOnScroll className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-12">
+          <RevealOnScroll className="mt-12 grid gap-8 lg:grid-cols-2">
             {features.map((feature) => (
               <ProjectFeature
                 key={feature.id}
@@ -78,14 +80,14 @@ export function HomeFeaturedWork({
         ) : null}
 
         {count >= 3 ? (
-          <RevealOnScroll className="mt-12 flex flex-col gap-14">
+          <RevealOnScroll className="mt-12 flex flex-col gap-8">
             <ProjectFeature
               feature={features[0]!}
               emphasis="lead"
               headingLevel={3}
               idPrefix={idPrefix}
             />
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-12">
+            <div className="grid gap-8 lg:grid-cols-2">
               {features.slice(1, 3).map((feature) => (
                 <ProjectFeature
                   key={feature.id}

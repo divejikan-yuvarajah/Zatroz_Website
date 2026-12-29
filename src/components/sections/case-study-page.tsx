@@ -53,6 +53,7 @@ export function CaseStudyPage({
         as="section"
         surface="light"
         aria-labelledby={`${idPrefix}hero-heading`}
+        className="bg-grid-pattern"
       >
         <Container>
           {showBreadcrumb ? (
@@ -66,7 +67,7 @@ export function CaseStudyPage({
             />
           ) : null}
 
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,16rem)] lg:items-start lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(14rem,18rem)] lg:items-start lg:gap-12">
             <CaseStudyHero
               study={study}
               headingLevel={headingLevel}
@@ -76,15 +77,17 @@ export function CaseStudyPage({
             {showToc ? (
               <nav
                 aria-label="On this page"
-                className="min-w-0 text-sm text-text-muted lg:sticky lg:top-28"
+                className="min-w-0 rounded-xl border border-border-subtle bg-surface p-5 text-sm shadow-soft lg:sticky lg:top-28"
               >
-                <p className="m-0 font-semibold text-ink">On this page</p>
+                <p className="m-0 font-mono text-xs font-bold tracking-wider text-ink uppercase">
+                  On this page
+                </p>
                 <ol className="mt-3 list-none space-y-2 p-0">
                   {tocSections.map((section) => (
                     <li key={section.key}>
                       <a
                         href={`#${section.anchorId}`}
-                        className="font-medium text-brand-strong underline decoration-from-font underline-offset-2"
+                        className="ds-transition block rounded-sm px-2 py-1 text-xs font-semibold text-text-muted no-underline hover:bg-surface-muted hover:text-brand-strong"
                       >
                         {section.heading}
                       </a>
@@ -98,13 +101,13 @@ export function CaseStudyPage({
       </Section>
 
       <Section as="section" surface="muted" aria-label="Project facts">
-        <Container width="reading">
+        <Container>
           <CaseStudyFacts study={study} />
         </Container>
       </Section>
 
       <Section as="div" surface="light">
-        <Container width="reading" className="space-y-14">
+        <Container width="reading" className="space-y-10">
           {study.sections.map((section) => {
             if (section.key === "gallery") {
               return (
@@ -122,14 +125,14 @@ export function CaseStudyPage({
                   key={section.key}
                   id={section.anchorId}
                   aria-labelledby={`${section.anchorId}-heading`}
-                  className="scroll-mt-28"
+                  className="scroll-mt-28 rounded-xl border border-brand-border bg-brand-soft/40 p-7 shadow-soft"
                 >
                   <h2 id={`${section.anchorId}-heading`} className="ds-h2 m-0">
                     {section.heading}
                   </h2>
-                  <blockquote className="mt-4 m-0 border-l-2 border-brand pl-5">
-                    <p className="m-0 text-lg text-text-body">
-                      {study.testimonial.quote}
+                  <blockquote className="mt-4 m-0">
+                    <p className="m-0 text-lg font-medium leading-relaxed text-ink">
+                      “{study.testimonial.quote}”
                     </p>
                     <footer className="mt-3 text-sm text-text-muted">
                       {study.testimonial.attribution}
@@ -142,9 +145,9 @@ export function CaseStudyPage({
           })}
 
           {study.links.length > 0 ? (
-            <div>
+            <div className="rounded-xl border border-border-subtle bg-surface-muted p-6">
               <h2 className="ds-h3 m-0">Links</h2>
-              <ul className="mt-4 list-none space-y-2 p-0">
+              <ul className="mt-4 list-none space-y-2 p-0 text-sm">
                 {study.links.map((link) => (
                   <li key={link.href}>
                     <TextLink
@@ -171,7 +174,7 @@ export function CaseStudyPage({
             <h2 id={`${idPrefix}related-heading`} className="ds-h2 m-0">
               Related work
             </h2>
-            <ul className="mt-8 grid list-none gap-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {study.related.map((project) => (
                 <li key={project.id} className="min-w-0">
                   <ProjectCard
@@ -186,13 +189,24 @@ export function CaseStudyPage({
         </Section>
       ) : null}
 
-      <Section as="section" surface="light" aria-label="Next steps">
-        <Container width="reading">
-          <p className="m-0">
-            <TextLink href="/work">Back to selected work</TextLink>
-          </p>
-          {enquiryAction ? (
-            <p className="mt-8 m-0">
+      <Section
+        as="section"
+        surface="dark"
+        aria-label="Next steps"
+        className="bg-grid-pattern-dark"
+      >
+        <Container>
+          <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+            <div>
+              <TextLink href="/work" surface="inverse">
+                ← Back to selected work
+              </TextLink>
+              <p className="mt-2 m-0 text-sm text-text-inverse-body">
+                Have a similar operational or digital challenge? Let’s discuss
+                the scope.
+              </p>
+            </div>
+            {enquiryAction ? (
               <ButtonLink
                 href={enquiryAction.href}
                 variant="primary"
@@ -200,8 +214,8 @@ export function CaseStudyPage({
               >
                 {enquiryAction.label}
               </ButtonLink>
-            </p>
-          ) : null}
+            ) : null}
+          </div>
         </Container>
       </Section>
     </div>

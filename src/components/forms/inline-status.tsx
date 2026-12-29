@@ -10,9 +10,15 @@ export type InlineStatusProps = {
 };
 
 const toneClass: Record<Exclude<InlineStatusTone, "idle">, string> = {
-  pending: "bg-surface-muted text-text-body",
-  success: "bg-success-soft text-success",
-  error: "bg-error-soft text-error",
+  pending: "border-border-subtle bg-surface-muted text-text-body",
+  success: "border-[#bbf7d0] bg-success-soft text-success",
+  error: "border-[#fecaca] bg-error-soft text-error",
+};
+
+const toneBadge: Record<Exclude<InlineStatusTone, "idle">, string> = {
+  pending: "Working",
+  success: "Confirmed",
+  error: "Attention",
 };
 
 /**
@@ -35,9 +41,17 @@ export function InlineStatus({
       aria-atomic="true"
     >
       {tone === "idle" ? null : (
-        <p className={cn("rounded-md p-4 break-words", toneClass[tone])}>
-          {children}
-        </p>
+        <div
+          className={cn(
+            "rounded-lg border p-4 shadow-soft break-words",
+            toneClass[tone],
+          )}
+        >
+          <span className="mb-1 block font-mono text-[10px] font-bold tracking-wider uppercase">
+            {toneBadge[tone]}
+          </span>
+          <p className="m-0 text-sm font-medium">{children}</p>
+        </div>
       )}
     </div>
   );

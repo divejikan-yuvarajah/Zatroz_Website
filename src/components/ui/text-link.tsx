@@ -27,18 +27,20 @@ export function TextLink({
   const resolvedRel = opensInNewTab ? cn("noopener", "noreferrer", rel) : rel;
 
   const classes = cn(
-    "ds-transition font-medium underline decoration-from-font underline-offset-2 hover:underline-offset-4 focus-visible:underline-offset-4",
-    surface === "inverse" ? "text-text-inverse" : "text-brand-strong",
+    "ds-transition inline-flex items-center gap-1 font-semibold underline decoration-brand-border-hover decoration-from-font underline-offset-4 hover:decoration-current focus-visible:underline-offset-4",
+    surface === "inverse"
+      ? "text-brand-on-dark hover:text-text-inverse"
+      : "text-brand-strong hover:text-ink",
     className,
   );
 
   const content = (
     <>
-      {children}
+      <span>{children}</span>
       {opensInNewTab ? (
         <span
           className={cn(
-            "font-normal",
+            "text-xs font-normal",
             surface === "inverse"
               ? "text-text-inverse-muted"
               : "text-text-muted",

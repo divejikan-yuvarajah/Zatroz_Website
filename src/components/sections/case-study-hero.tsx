@@ -37,18 +37,18 @@ export function CaseStudyHero({
       <HeadingTag id={titleId} className="ds-h1 mt-4 m-0 max-w-reading">
         {study.title}
       </HeadingTag>
-      <p className="mt-4 m-0 max-w-reading text-lg text-text-body">
+      <p className="mt-4 m-0 max-w-reading text-lg leading-relaxed text-text-body">
         {study.intro}
       </p>
       {study.facts.attribution ? (
-        <p className="mt-3 m-0 text-sm text-text-muted">
+        <p className="mt-3 m-0 font-mono text-xs text-text-muted">
           {study.facts.attribution}
         </p>
       ) : null}
 
       {study.cover ? (
-        <figure className="mt-10 m-0 min-w-0">
-          <div className="overflow-hidden rounded-md border border-border-subtle bg-surface-muted">
+        <figure className="mt-10 m-0 min-w-0 rounded-xl border border-border-subtle bg-surface p-3 shadow-card">
+          <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-muted">
             <Image
               src={study.cover.src}
               alt={study.cover.alt}
@@ -61,7 +61,7 @@ export function CaseStudyHero({
             />
           </div>
           {study.cover.caption ? (
-            <figcaption className="mt-2 text-sm text-text-muted">
+            <figcaption className="mt-2.5 px-1 text-xs text-text-muted">
               {study.cover.caption}
             </figcaption>
           ) : null}
@@ -103,13 +103,20 @@ export function CaseStudyFacts({ study, className }: CaseStudyFactsProps) {
   }
 
   return (
-    <dl className={cn("m-0 grid gap-4 sm:grid-cols-2", className)}>
+    <dl
+      className={cn(
+        "m-0 grid gap-5 rounded-xl border border-border-subtle bg-surface p-6 shadow-soft sm:grid-cols-2 lg:grid-cols-3",
+        className,
+      )}
+    >
       {rows.map((row) => (
         <div key={row.label} className="min-w-0">
-          <dt className="m-0 text-sm font-medium text-text-muted">
+          <dt className="m-0 font-mono text-[11px] font-semibold tracking-wider text-brand-strong uppercase">
             {row.label}
           </dt>
-          <dd className="mt-1 m-0 text-text-body">{row.value}</dd>
+          <dd className="mt-1.5 m-0 text-sm font-medium text-ink">
+            {row.value}
+          </dd>
         </div>
       ))}
     </dl>

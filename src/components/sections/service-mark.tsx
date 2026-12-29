@@ -1,10 +1,8 @@
 import type { ServiceSlug } from "@/types/content";
 import { cn } from "@/lib/cn";
 
-const markClass = "h-10 w-10 text-ink";
-
 /**
- * Lightweight decorative marks for service overview rows.
+ * SEYVIXA AiCapabilitiesSection-styled accented icon container for services.
  * aria-hidden — titles carry the accessible name.
  */
 export function ServiceMark({
@@ -14,213 +12,193 @@ export function ServiceMark({
   slug: ServiceSlug | string;
   className?: string;
 }) {
-  const classes = cn(markClass, className);
+  const icon = (() => {
+    switch (slug) {
+      case "websites-ecommerce":
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3"
+              y="5"
+              width="18"
+              height="14"
+              rx="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <path d="M3 9.5h18" stroke="currentColor" strokeWidth="1.75" />
+            <circle cx="6.5" cy="7.25" r="0.9" fill="currentColor" />
+            <circle cx="9.5" cy="7.25" r="0.9" fill="currentColor" />
+          </svg>
+        );
+      case "web-mobile-apps":
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="7"
+              y="2.5"
+              width="10"
+              height="19"
+              rx="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <path
+              d="M10.5 5.5h3"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+            <circle cx="12" cy="18" r="1" fill="currentColor" />
+          </svg>
+        );
+      case "business-systems":
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3.5"
+              y="4"
+              width="17"
+              height="16"
+              rx="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <path
+              d="M7.5 9h9M7.5 12.5h9M7.5 16h5.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
+        );
+      case "ai-automation":
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <circle
+              cx="5.5"
+              cy="12"
+              r="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <circle
+              cx="18.5"
+              cy="6.5"
+              r="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <circle
+              cx="18.5"
+              cy="17.5"
+              r="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <path
+              d="M8 11l8-3.5M8 13l8 3.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+          </svg>
+        );
+      case "custom-software":
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3.5"
+              y="3.5"
+              width="7"
+              height="7"
+              rx="1.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <rect
+              x="13.5"
+              y="3.5"
+              width="7"
+              height="7"
+              rx="1.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <rect
+              x="3.5"
+              y="13.5"
+              width="7"
+              height="7"
+              rx="1.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <rect
+              x="13.5"
+              y="13.5"
+              width="7"
+              height="7"
+              rx="1.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+          </svg>
+        );
+      case "ui-ux-design":
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3.5"
+              y="4.5"
+              width="17"
+              height="15"
+              rx="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+            <path
+              d="M7.5 9h8M7.5 12.5h5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            />
+            <rect
+              x="7.5"
+              y="15.25"
+              width="6"
+              height="2"
+              rx="0.75"
+              fill="currentColor"
+            />
+          </svg>
+        );
+      default:
+        return (
+          <svg className="size-5" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="4.5"
+              y="4.5"
+              width="15"
+              height="15"
+              rx="2.5"
+              stroke="currentColor"
+              strokeWidth="1.75"
+            />
+          </svg>
+        );
+    }
+  })();
 
-  switch (slug) {
-    case "websites-ecommerce":
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect
-            x="4"
-            y="8"
-            width="32"
-            height="24"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <path d="M4 14h32" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="8" cy="11" r="1" fill="currentColor" />
-          <circle cx="12" cy="11" r="1" fill="currentColor" />
-        </svg>
-      );
-    case "web-mobile-apps":
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect
-            x="12"
-            y="4"
-            width="16"
-            height="32"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <path d="M18 8h4" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="20" cy="30" r="1.5" fill="currentColor" />
-        </svg>
-      );
-    case "business-systems":
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M8 12h24M8 20h24M8 28h16"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <rect
-            x="6"
-            y="8"
-            width="28"
-            height="24"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      );
-    case "ai-automation":
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle
-            cx="10"
-            cy="20"
-            r="3"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="20"
-            cy="12"
-            r="3"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="20"
-            cy="28"
-            r="3"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="30"
-            cy="20"
-            r="3"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M13 20h4M23 14l4 4M23 26l4-4"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      );
-    case "custom-software":
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect
-            x="6"
-            y="6"
-            width="12"
-            height="12"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="22"
-            y="6"
-            width="12"
-            height="12"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="6"
-            y="22"
-            width="12"
-            height="12"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <rect
-            x="22"
-            y="22"
-            width="12"
-            height="12"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      );
-    case "ui-ux-design":
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect
-            x="6"
-            y="8"
-            width="28"
-            height="20"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeDasharray="3 2"
-          />
-          <path d="M10 14h12M10 18h8" stroke="currentColor" strokeWidth="1.5" />
-          <rect
-            x="10"
-            y="22"
-            width="10"
-            height="3"
-            rx="0.5"
-            fill="currentColor"
-          />
-        </svg>
-      );
-    default:
-      return (
-        <svg
-          className={classes}
-          viewBox="0 0 40 40"
-          fill="none"
-          aria-hidden="true"
-        >
-          <rect
-            x="8"
-            y="8"
-            width="24"
-            height="24"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-        </svg>
-      );
-  }
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-flex size-12 shrink-0 items-center justify-center rounded-md border border-brand-border bg-brand-tint text-brand-strong shadow-soft",
+        className,
+      )}
+    >
+      {icon}
+    </span>
+  );
 }

@@ -18,6 +18,7 @@ import {
   HeaderNavLink,
   PlannedNavLabel,
 } from "@/components/layout/header-nav-link";
+import { BrandMark } from "@/components/layout/home-link";
 import { DESKTOP_NAV_MEDIA } from "@/lib/navigation";
 import { cn } from "@/lib/cn";
 
@@ -199,7 +200,7 @@ export function MobileNavigation({
         ref={triggerRef}
         type="button"
         className={cn(
-          "inline-flex min-h-11 items-center rounded-sm px-3 py-2 text-base font-medium text-ink hover:text-brand-strong",
+          "ds-transition inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-border-subtle bg-surface px-3 py-2 text-sm font-semibold text-ink shadow-soft hover:border-border-hover hover:bg-surface-muted",
           hideTriggerOnDesktop && "lg:hidden",
         )}
         aria-expanded={open}
@@ -207,7 +208,20 @@ export function MobileNavigation({
         aria-haspopup="dialog"
         onClick={openMenu}
       >
-        Menu
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          fill="none"
+          className="size-4 text-ink"
+        >
+          <path
+            d="M3 5.5h14M3 10h14M3 14.5h14"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span>Menu</span>
       </button>
       <dialog
         ref={dialogRef}
@@ -219,21 +233,40 @@ export function MobileNavigation({
         onClose={onNativeClose}
       >
         <div className="mobile-nav-panel">
-          <div className="flex items-start justify-between gap-3">
-            <h2 id={titleId} className="min-w-0 text-lg font-semibold">
-              Site navigation
-            </h2>
+          <div className="flex items-center justify-between gap-3 border-b border-border-subtle pb-4">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <BrandMark size="sm" />
+              <h2
+                id={titleId}
+                className="m-0 min-w-0 text-sm font-extrabold tracking-[0.06em] text-ink uppercase"
+              >
+                Zatroz Navigation
+              </h2>
+            </div>
             <button
               type="button"
-              className="inline-flex min-h-11 shrink-0 items-center rounded-sm px-3 py-2 text-base font-medium text-ink hover:text-brand-strong"
+              className="ds-transition inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-border-subtle bg-surface-muted px-3 py-1.5 text-xs font-semibold text-ink hover:bg-border-subtle/50"
               onClick={() => closeMenu("dismiss")}
             >
-              Close menu
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="size-3.5"
+              >
+                <path
+                  d="M4 4l8 8M12 4l-8 8"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>Close</span>
             </button>
           </div>
-          <nav aria-label="Primary" className="mt-6">
-            <ul className="m-0 flex list-none flex-col gap-1 p-0">
-              <li className="min-w-0">
+          <nav aria-label="Primary" className="mt-5 flex-1">
+            <ul className="m-0 flex list-none flex-col divide-y divide-border-subtle/70 p-0">
+              <li className="min-w-0 py-1.5">
                 <HeaderNavLink
                   item={home}
                   pathname={pathname}
@@ -242,13 +275,14 @@ export function MobileNavigation({
               </li>
               {hasServices && services ? (
                 <MobileServices
+                  idPrefix={idPrefix}
                   services={services}
                   pathname={pathname}
                   onNavigate={onMaybeNavigate}
                 />
               ) : null}
               {items.map((item) => (
-                <li key={item.id} className="min-w-0">
+                <li key={item.id} className="min-w-0 py-1.5">
                   <HeaderNavLink
                     item={item}
                     pathname={pathname}
@@ -256,22 +290,23 @@ export function MobileNavigation({
                   />
                 </li>
               ))}
-              {cta ? (
-                <li className="mt-4 min-w-0">
-                  {cta.implemented ? (
-                    <ButtonLink
-                      href={cta.path}
-                      className="w-full"
-                      onClick={onMaybeNavigate}
-                    >
-                      {cta.label}
-                    </ButtonLink>
-                  ) : (
-                    <PlannedNavLabel label={cta.label} />
-                  )}
-                </li>
-              ) : null}
             </ul>
+
+            {cta ? (
+              <div className="mt-6 border-t border-border-subtle pt-5">
+                {cta.implemented ? (
+                  <ButtonLink
+                    href={cta.path}
+                    className="w-full"
+                    onClick={onMaybeNavigate}
+                  >
+                    {cta.label}
+                  </ButtonLink>
+                ) : (
+                  <PlannedNavLabel label={cta.label} />
+                )}
+              </div>
+            ) : null}
           </nav>
         </div>
       </dialog>
@@ -280,42 +315,79 @@ export function MobileNavigation({
 }
 
 function MobileServices({
+  idPrefix,
   services,
   pathname,
   onNavigate,
 }: {
+  idPrefix: string;
   services: ServicesNav;
   pathname: string;
   onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const { overview, categories } = services;
+  const [expanded, setExpanded] = useState(true);
+  const subListId = `${idPrefix}-mobile-services-list`;
 
   return (
-    <li className="min-w-0">
-      {overview ? (
-        <HeaderNavLink
-          item={overview}
-          pathname={pathname}
-          onNavigate={onNavigate}
-        />
-      ) : null}
+    <li className="min-w-0 py-2">
+      <div className="flex items-center justify-between gap-2">
+        {overview ? (
+          <HeaderNavLink
+            item={overview}
+            pathname={pathname}
+            onNavigate={onNavigate}
+          />
+        ) : (
+          <span className="px-3 py-1.5 text-sm font-semibold text-ink">
+            Services
+          </span>
+        )}
+        {categories.length > 0 ? (
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={subListId}
+            onClick={() => setExpanded((prev) => !prev)}
+            className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 text-xs font-medium text-text-muted hover:bg-surface-muted hover:text-ink"
+          >
+            <span>Categories</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              className={cn(
+                "size-3.5 transition-transform duration-150",
+                expanded && "rotate-180 text-brand-strong",
+              )}
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        ) : null}
+      </div>
       {categories.length > 0 ? (
-        <details className="mt-1">
-          <summary className="min-h-11 cursor-pointer py-2 text-base font-medium text-ink">
-            Service categories
-          </summary>
-          <ul className="mt-1 list-none p-0 pl-3">
-            {categories.map((item) => (
-              <li key={item.id} className="min-w-0">
-                <HeaderNavLink
-                  item={item}
-                  pathname={pathname}
-                  onNavigate={onNavigate}
-                />
-              </li>
-            ))}
-          </ul>
-        </details>
+        <ul
+          id={subListId}
+          hidden={!expanded}
+          className="mt-1.5 ml-3 list-none space-y-1 border-l-2 border-brand-border p-0 pl-3"
+        >
+          {categories.map((item) => (
+            <li key={item.id} className="min-w-0">
+              <HeaderNavLink
+                item={item}
+                pathname={pathname}
+                onNavigate={onNavigate}
+              />
+            </li>
+          ))}
+        </ul>
       ) : null}
     </li>
   );

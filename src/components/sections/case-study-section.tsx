@@ -22,7 +22,10 @@ export function CaseStudyBlocks({ blocks, className }: CaseStudyBlocksProps) {
       {blocks.map((block, index) => {
         if (block.type === "paragraph") {
           return (
-            <p key={`p-${index}`} className="m-0 text-text-body">
+            <p
+              key={`p-${index}`}
+              className="m-0 leading-relaxed text-text-body"
+            >
               {block.text}
             </p>
           );
@@ -66,16 +69,27 @@ export function CaseStudySection({
     <section
       id={section.anchorId}
       aria-labelledby={`${section.anchorId}-heading`}
-      className={cn("scroll-mt-28", className)}
+      className={cn(
+        "scroll-mt-28 rounded-xl border border-border-subtle bg-surface p-7 shadow-soft sm:p-8",
+        className,
+      )}
     >
       <h2 id={`${section.anchorId}-heading`} className="ds-h2 m-0">
         {section.heading}
       </h2>
       <CaseStudyBlocks blocks={section.blocks} className="mt-4" />
       {section.features && section.features.length > 0 ? (
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-text-body">
+        <ul className="mt-5 list-none space-y-2.5 p-0 text-sm text-text-body">
           {section.features.map((feature) => (
-            <li key={feature}>{feature}</li>
+            <li key={feature} className="flex items-start gap-2.5">
+              <span
+                aria-hidden="true"
+                className="mt-0.5 font-bold text-success-vivid"
+              >
+                ✓
+              </span>
+              <span>{feature}</span>
+            </li>
           ))}
         </ul>
       ) : null}
@@ -109,14 +123,14 @@ export function CaseStudyGallery({
       <h2 id={headingId} className="ds-h2 m-0">
         Screens and evidence
       </h2>
-      <ul className="mt-6 grid list-none gap-10 p-0">
+      <ul className="mt-6 grid list-none gap-8 p-0">
         {items.map((item, index) => {
           const isSvg = item.src.toLowerCase().endsWith(".svg");
           const unoptimized = isSvg || isAdminMediaPreviewSrc(item.src);
           return (
             <li key={`${item.src}-${index}`} className="min-w-0">
-              <figure className="m-0">
-                <div className="overflow-hidden rounded-md border border-border-subtle bg-surface-muted">
+              <figure className="m-0 rounded-xl border border-border-subtle bg-surface p-4 shadow-card">
+                <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-muted">
                   <Image
                     src={item.src}
                     alt={item.alt}
@@ -130,7 +144,7 @@ export function CaseStudyGallery({
                 </div>
                 <figcaption className="mt-3 text-sm text-text-body">
                   {item.conceptLabel ? (
-                    <span className="font-medium text-ink">
+                    <span className="font-bold text-ink">
                       {item.conceptLabel}.{" "}
                     </span>
                   ) : null}

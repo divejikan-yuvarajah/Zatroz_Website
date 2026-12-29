@@ -33,31 +33,54 @@ function SampleInvoiceCard({
 }) {
   return (
     <aside
-      className="rounded-md border border-border-inverse bg-surface-inverse/40 p-4"
+      className="rounded-xl border border-border-inverse bg-surface-inverse p-5 shadow-dark sm:p-6"
       aria-label={title}
     >
-      <p className="m-0 text-sm font-semibold text-text-inverse">{title}</p>
-      <p className="mt-1 m-0 text-sm text-text-inverse-muted">{caption}</p>
-      <dl className="mt-4 m-0 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-inverse pb-3.5">
+        <div>
+          <p className="m-0 font-mono text-xs font-bold tracking-wider text-text-inverse uppercase">
+            {title} · Inspector
+          </p>
+          <p className="mt-1 m-0 text-xs text-text-inverse-muted">{caption}</p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-success-vivid/40 bg-success-vivid/15 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#6ee7b7]">
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-success-vivid"
+          />
+          Human-Checked Gate
+        </span>
+      </div>
+
+      <dl className="mt-4 m-0 divide-y divide-border-inverse">
         {fields.map((field) => (
-          <div key={field.id} className="min-w-0">
-            <dt className="m-0 text-sm text-text-inverse-muted">
+          <div
+            key={field.id}
+            className="flex min-w-0 flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center"
+          >
+            <dt className="m-0 font-mono text-xs text-text-inverse-muted uppercase">
               {field.label}
             </dt>
-            <dd className="mt-1 m-0 flex flex-wrap items-center gap-2">
-              <span className="text-base text-text-inverse">{field.value}</span>
+            <dd className="m-0 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-sm font-medium text-text-inverse tabular-nums">
+                {field.value}
+              </span>
               {field.needsReview ? (
                 <span
                   className={cn(
-                    "inline-flex rounded-sm px-2 py-0.5 text-sm font-medium",
+                    "inline-flex items-center rounded-sm px-2 py-0.5 font-mono text-[11px] font-bold uppercase",
                     emphasizeReview
-                      ? "bg-brand text-ink ring-2 ring-inset ring-text-inverse"
-                      : "bg-brand-soft text-brand-strong",
+                      ? "border border-[#fbbf24] bg-[#fbbf24] text-ink shadow-soft"
+                      : "border border-warning-vivid/40 bg-warning-vivid/20 text-[#fbbf24]",
                   )}
                 >
                   Needs review
                 </span>
-              ) : null}
+              ) : (
+                <span className="rounded-sm bg-success-vivid/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#6ee7b7]">
+                  CLEAR
+                </span>
+              )}
             </dd>
           </div>
         ))}
@@ -76,68 +99,56 @@ function StageList({
   idPrefix: string;
 }) {
   return (
-    <ol
-      className={cn(
-        "m-0 list-none p-0",
-        "flex flex-col gap-0",
-        "lg:grid lg:grid-cols-4 lg:gap-4",
-      )}
-    >
+    <ol className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
       {stages.map((stage, index) => {
         const active = activeIndex === index;
-        const showConnector = index < stages.length - 1;
+        const isReview = stage.id === "review" || index === stages.length - 1;
 
         return (
-          <li key={stage.id} className="min-w-0 lg:flex lg:flex-col">
+          <li key={stage.id} className="min-w-0 flex">
             <div
               className={cn(
-                "rounded-sm border px-3 py-3",
+                "ds-transition flex w-full flex-col justify-between rounded-lg border p-5",
                 active
-                  ? "border-brand bg-surface-inverse ring-2 ring-inset ring-brand"
-                  : "border-border-inverse bg-surface-inverse/30",
+                  ? "border-brand-on-dark bg-[#291b17] ring-2 ring-brand-on-dark/70"
+                  : "border-border-inverse bg-surface-inverse-elevated hover:border-border-inverse-hover",
               )}
             >
-              <p
-                id={`${idPrefix}${stage.id}-label`}
-                className="m-0 text-sm font-semibold text-text-inverse"
-              >
-                <span className="text-text-inverse-muted">{index + 1}. </span>
-                {stage.label}
-              </p>
-              <p className="mt-2 m-0 text-sm text-text-inverse-body">
-                {stage.detail}
-              </p>
-            </div>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={cn(
+                      "font-mono text-[11px] font-bold tracking-wider uppercase",
+                      active ? "text-brand-on-dark" : "text-text-inverse-muted",
+                    )}
+                  >
+                    Stage 0{index + 1}
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-sm px-2 py-0.5 font-mono text-[10px] font-semibold",
+                      active
+                        ? "bg-brand-on-dark text-ink"
+                        : isReview
+                          ? "bg-warning-vivid/20 text-[#fbbf24]"
+                          : "bg-white/5 text-text-inverse-muted",
+                    )}
+                  >
+                    {active ? "ACTIVE" : isReview ? "HUMAN GATE" : "SCOPED"}
+                  </span>
+                </div>
 
-            {showConnector ? (
-              <div
-                className="flex items-center justify-center py-2 lg:hidden"
-                aria-hidden="true"
-              >
-                <svg
-                  width="12"
-                  height="28"
-                  viewBox="0 0 12 28"
-                  className="text-brand"
+                <p
+                  id={`${idPrefix}${stage.id}-label`}
+                  className="mt-3 m-0 text-base font-bold text-text-inverse"
                 >
-                  <path
-                    d="M6 2 v18"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M3 16 L6 22 L9 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                  {stage.label}
+                </p>
+                <p className="mt-2 m-0 text-sm leading-relaxed text-text-inverse-body">
+                  {stage.detail}
+                </p>
               </div>
-            ) : null}
+            </div>
           </li>
         );
       })}
@@ -157,8 +168,7 @@ export type AutomationWorkflowPanelProps = {
 };
 
 /**
- * Static workflow plus optional manual walkthrough.
- * Explanatory stages remain visible; walkthrough only highlights progress.
+ * Static workflow plus optional manual walkthrough inside dark console UI.
  */
 export function AutomationWorkflowPanel({
   stages,
@@ -213,23 +223,33 @@ export function AutomationWorkflowPanel({
         idPrefix={idPrefix}
       />
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10">
-        <SampleInvoiceCard
-          title={sampleInvoice.title}
-          caption={sampleInvoice.caption}
-          fields={sampleInvoice.fields}
-          emphasizeReview={Boolean(reviewActive)}
-        />
+      <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="min-w-0 lg:col-span-7">
+          <SampleInvoiceCard
+            title={sampleInvoice.title}
+            caption={sampleInvoice.caption}
+            fields={sampleInvoice.fields}
+            emphasizeReview={Boolean(reviewActive)}
+          />
+        </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 rounded-xl border border-border-inverse bg-surface-inverse p-6 shadow-dark lg:col-span-5">
+          <p className="m-0 font-mono text-xs font-bold tracking-wider text-brand-on-dark uppercase">
+            Interactive Walkthrough
+          </p>
+          <p className="mt-2 m-0 text-sm leading-relaxed text-text-inverse-body">
+            Step through each checkpoint to inspect how routine extraction keeps
+            uncertain fields flagged for a named reviewer before any record is
+            accepted.
+          </p>
+
           {ready ? (
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               {!walking ? (
                 <Button
                   type="button"
-                  variant="secondary"
+                  variant="primary"
                   onClick={startWalkthrough}
-                  className="border-border-inverse bg-transparent text-text-inverse hover:bg-surface-inverse/50"
                 >
                   Step through example
                 </Button>
@@ -237,19 +257,13 @@ export function AutomationWorkflowPanel({
                 <>
                   <Button
                     type="button"
-                    variant="secondary"
+                    variant="primary"
                     onClick={nextStep}
                     disabled={complete}
-                    className="border-border-inverse bg-transparent text-text-inverse hover:bg-surface-inverse/50 disabled:opacity-60"
                   >
                     Next step
                   </Button>
-                  <Button
-                    type="button"
-                    variant="quiet"
-                    onClick={reset}
-                    className="text-text-inverse hover:bg-surface-inverse/50"
-                  >
+                  <Button type="button" variant="secondary" onClick={reset}>
                     Reset
                   </Button>
                 </>
@@ -263,7 +277,7 @@ export function AutomationWorkflowPanel({
 
           {complete ? (
             <p
-              className="mt-4 m-0 rounded-sm border border-border-inverse bg-surface-inverse/40 px-3 py-3 text-sm font-medium text-text-inverse"
+              className="mt-5 m-0 rounded-md border border-success-vivid/40 bg-success-vivid/15 px-4 py-3 text-sm font-medium text-[#a7f3d0]"
               role="status"
             >
               {completionMessage}
@@ -271,12 +285,14 @@ export function AutomationWorkflowPanel({
           ) : null}
 
           {walking && !complete && stages[stepIndex] ? (
-            <p className="mt-4 m-0 text-sm text-text-inverse-body">
-              <span className="font-semibold text-text-inverse">
-                Now showing.{" "}
-              </span>
-              {stages[stepIndex]!.detail}
-            </p>
+            <div className="mt-5 rounded-md border border-border-inverse bg-surface-inverse-elevated p-4">
+              <p className="m-0 font-mono text-[11px] font-semibold text-brand-on-dark uppercase">
+                Now Showing · Stage 0{stepIndex + 1}
+              </p>
+              <p className="mt-1.5 m-0 text-sm text-text-inverse-body">
+                {stages[stepIndex]!.detail}
+              </p>
+            </div>
           ) : null}
         </div>
       </div>

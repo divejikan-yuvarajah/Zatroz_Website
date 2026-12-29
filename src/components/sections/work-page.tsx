@@ -73,6 +73,7 @@ export function WorkPage({
         surface="light"
         id={`${idPrefix}work`}
         aria-labelledby={headingId}
+        className="bg-grid-pattern"
       >
         <Container>
           {showBreadcrumb ? (
@@ -86,6 +87,7 @@ export function WorkPage({
             level={headingLevel}
             visualLevel={1}
             id={headingId}
+            eyebrow="Portfolio & Evidence"
             description="Examples of digital work from Zatroz and credited founders — published only when details are approved. This is not a client logo wall."
           >
             Selected work
@@ -98,14 +100,15 @@ export function WorkPage({
           ) : null}
 
           {eligibleUniverseEmpty ? (
-            <div className="mt-10 max-w-reading">
-              <p className="m-0 text-text-body">
+            <div className="mt-10 max-w-2xl rounded-xl border border-border-subtle bg-surface p-8 shadow-card">
+              <p className="t-eyebrow m-0">Catalogue Status</p>
+              <p className="mt-3 m-0 text-base leading-relaxed text-text-body">
                 Public project details are being prepared. When approved stories
                 are ready, they will appear here with accurate labels — not
                 invented case studies or logos.
               </p>
               {enquiryAction ? (
-                <p className="mt-8 m-0">
+                <p className="mt-6 m-0">
                   <ButtonLink
                     href={enquiryAction.href}
                     variant="primary"
@@ -119,12 +122,15 @@ export function WorkPage({
           ) : null}
 
           {noMatches ? (
-            <div className="mt-10 max-w-reading" role="status">
-              <p className="m-0 text-text-body">
+            <div
+              className="mt-10 max-w-xl rounded-xl border border-border-subtle bg-surface p-7 shadow-soft"
+              role="status"
+            >
+              <p className="m-0 font-medium text-ink">
                 No published projects match
                 {filterLabel ? ` “${filterLabel}”` : " the selected filters"}.
               </p>
-              <p className="mt-4 m-0">
+              <p className="mt-4 m-0 text-sm">
                 <TextLink href="/work">Clear filters</TextLink>
               </p>
             </div>
@@ -133,7 +139,7 @@ export function WorkPage({
           {showResults ? (
             <>
               <p
-                className="mt-8 m-0 text-sm text-text-muted"
+                className="mt-8 m-0 font-mono text-xs font-medium text-text-muted uppercase"
                 aria-live="polite"
               >
                 {list.total === 1
@@ -142,10 +148,9 @@ export function WorkPage({
                 {list.filters.service || list.filters.status
                   ? " matching these filters"
                   : ""}
-                .
               </p>
 
-              <ul className="mt-8 grid list-none gap-10 p-0 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+              <ul className="mt-6 grid list-none gap-7 p-0 sm:grid-cols-2 lg:grid-cols-3">
                 {list.items.map((project) => (
                   <li key={project.id} className="min-w-0">
                     <ProjectCard
@@ -160,15 +165,32 @@ export function WorkPage({
               <WorkPagination list={list} />
             </>
           ) : null}
+        </Container>
+      </Section>
 
-          {!catalogueUnavailable && !eligibleUniverseEmpty && enquiryAction ? (
-            <div className="mt-14 max-w-reading border-t border-border-subtle pt-10">
-              <h2 className="ds-h3 m-0">Discuss a similar project</h2>
-              <p className="mt-3 m-0 text-text-body">
+      {!catalogueUnavailable && !eligibleUniverseEmpty && enquiryAction ? (
+        <Section
+          as="section"
+          surface="dark"
+          aria-labelledby={`${idPrefix}work-cta-heading`}
+          className="bg-grid-pattern-dark"
+        >
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="t-eyebrow mb-3 text-brand-on-dark">
+                Start A Project
+              </p>
+              <h2
+                id={`${idPrefix}work-cta-heading`}
+                className="ds-h2 m-0 text-text-inverse"
+              >
+                Discuss a similar project
+              </h2>
+              <p className="mt-4 m-0 text-base text-text-inverse-body">
                 Tell us what you need to accomplish. We reply with a clear next
                 step — not a packaged price list on this page.
               </p>
-              <p className="mt-6 m-0">
+              <p className="mt-8 m-0">
                 <ButtonLink
                   href={enquiryAction.href}
                   variant="primary"
@@ -178,9 +200,9 @@ export function WorkPage({
                 </ButtonLink>
               </p>
             </div>
-          ) : null}
-        </Container>
-      </Section>
+          </Container>
+        </Section>
+      ) : null}
     </div>
   );
 }

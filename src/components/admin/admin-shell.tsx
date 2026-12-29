@@ -16,12 +16,12 @@ export function AdminShell({
   children,
 }: AdminShellProps) {
   return (
-    <div className="flex min-h-screen min-h-dvh flex-col bg-canvas text-text-body">
+    <div className="flex min-h-screen min-h-dvh flex-col bg-surface-muted text-text-body">
       <AdminShellHeader email={email} role={role} navItems={navItems} />
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-6xl flex-1 px-gutter py-8 focus:outline focus:outline-[3px] focus:outline-offset-[3px] focus:[outline-color:var(--ink)]"
+        className="mx-auto w-full max-w-6xl flex-1 px-gutter py-8 focus:outline focus:outline-[2.5px] focus:outline-offset-[3px] focus:[outline-color:var(--brand)]"
       >
         {children}
       </main>

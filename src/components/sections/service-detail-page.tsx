@@ -36,8 +36,8 @@ function sid(prefix: string, id: string): string {
 }
 
 /**
- * Reusable service detail template. Server-rendered; optional sections omit
- * empty headings. Gallery specimens pass idPrefix for unique anchors.
+ * Modern SEYVIXA-style enterprise service detail template.
+ * Server-rendered; optional sections omit empty headings.
  */
 export function ServiceDetailPage({
   detail,
@@ -52,11 +52,13 @@ export function ServiceDetailPage({
 
   return (
     <div className={cn(className)}>
+      {/* Split Enterprise Hero */}
       <Section
         as="section"
         surface="light"
         id={heroId}
         aria-labelledby={headingId}
+        className="bg-grid-pattern"
       >
         <Container>
           {showBreadcrumb ? (
@@ -70,12 +72,13 @@ export function ServiceDetailPage({
             />
           ) : null}
 
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,18rem)] lg:gap-16">
-            <div className="min-w-0 max-w-reading">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-7">
               <SectionHeading
                 level={headingLevel}
                 visualLevel={1}
                 id={headingId}
+                eyebrow={detail.serviceTitle}
                 description={detail.introduction}
               >
                 {detail.heroTitle}
@@ -93,40 +96,47 @@ export function ServiceDetailPage({
               ) : null}
             </div>
 
-            <div className="flex min-w-0 flex-col gap-8">
-              {detail.heroVisual === "browser-frame" ? (
-                <ServiceHeroBrowserVisual />
-              ) : null}
-              {detail.heroVisual === "device-pair" ? (
-                <ServiceHeroDevicePairVisual />
-              ) : null}
-              {detail.heroVisual === "ops-summary" ? (
-                <ServiceHeroOpsSummaryVisual />
-              ) : null}
-              {detail.heroVisual === "review-workflow" ? (
-                <ServiceHeroReviewWorkflowVisual />
-              ) : null}
-              {detail.heroVisual === "modules-link" ? (
-                <ServiceHeroModulesLinkVisual />
-              ) : null}
-              {detail.heroVisual === "wireframe-stack" ? (
-                <ServiceHeroWireframeStackVisual />
-              ) : null}
+            <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
+              <div className="rounded-xl border border-border-subtle bg-surface-muted p-5 shadow-card">
+                {detail.heroVisual === "browser-frame" ? (
+                  <ServiceHeroBrowserVisual />
+                ) : null}
+                {detail.heroVisual === "device-pair" ? (
+                  <ServiceHeroDevicePairVisual />
+                ) : null}
+                {detail.heroVisual === "ops-summary" ? (
+                  <ServiceHeroOpsSummaryVisual />
+                ) : null}
+                {detail.heroVisual === "review-workflow" ? (
+                  <ServiceHeroReviewWorkflowVisual />
+                ) : null}
+                {detail.heroVisual === "modules-link" ? (
+                  <ServiceHeroModulesLinkVisual />
+                ) : null}
+                {detail.heroVisual === "wireframe-stack" ? (
+                  <ServiceHeroWireframeStackVisual />
+                ) : null}
+              </div>
 
               {showContents ? (
                 <nav
                   aria-label="On this page"
-                  className="min-w-0 text-sm text-text-muted"
+                  className="min-w-0 rounded-xl border border-border-subtle bg-surface p-5 text-sm shadow-soft"
                 >
-                  <p className="m-0 font-semibold text-ink">On this page</p>
-                  <ol className="mt-3 list-none space-y-2 p-0">
+                  <p className="m-0 font-mono text-xs font-bold tracking-wider text-ink uppercase">
+                    On this page
+                  </p>
+                  <ol className="mt-3 flex list-none flex-wrap gap-2 p-0">
                     {detail.sectionIds
                       .filter((id) => id !== "hero" && id !== "enquire")
                       .map((id) => (
                         <li key={id}>
-                          <TextLink href={`#${sid(idPrefix, id)}`}>
+                          <a
+                            href={`#${sid(idPrefix, id)}`}
+                            className="ds-transition inline-flex rounded-full border border-border-subtle bg-surface-muted px-3 py-1 text-xs font-medium text-ink no-underline hover:border-brand-border hover:bg-brand-soft hover:text-brand-strong"
+                          >
                             {sectionLabel(id)}
-                          </TextLink>
+                          </a>
                         </li>
                       ))}
                   </ol>
@@ -137,6 +147,7 @@ export function ServiceDetailPage({
         </Container>
       </Section>
 
+      {/* Audience & Problems Side-by-Side Bento Cards */}
       {(detail.audienceItems.length > 0 || detail.problemItems.length > 0) && (
         <Section
           as="section"
@@ -144,40 +155,66 @@ export function ServiceDetailPage({
           id={sid(idPrefix, "who-it-suits")}
           aria-labelledby={sid(idPrefix, "who-it-suits-heading")}
         >
-          <Container width="reading">
-            <SectionHeading
-              level={headingLevel === 1 ? 2 : 3}
-              visualLevel={2}
-              id={sid(idPrefix, "who-it-suits-heading")}
-            >
-              Who it suits
-            </SectionHeading>
-            {detail.audienceItems.length > 0 ? (
-              <ul className="mt-6 list-disc space-y-2 pl-5 text-text-body">
-                {detail.audienceItems.map((item) => (
-                  <li key={item.id}>{item.text}</li>
-                ))}
-              </ul>
-            ) : null}
-            {detail.problemItems.length > 0 ? (
-              <>
-                <h3
-                  className="ds-h3 mt-8 m-0"
-                  id={sid(idPrefix, "problems-heading")}
-                >
-                  Problems we help with
-                </h3>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-text-body">
-                  {detail.problemItems.map((item) => (
-                    <li key={item.id}>{item.text}</li>
-                  ))}
-                </ul>
-              </>
-            ) : null}
+          <Container>
+            <div className="grid gap-8 lg:grid-cols-2">
+              {detail.audienceItems.length > 0 ? (
+                <div className="rounded-xl border border-border-subtle bg-surface p-7 shadow-card">
+                  <SectionHeading
+                    level={headingLevel === 1 ? 2 : 3}
+                    visualLevel={3}
+                    id={sid(idPrefix, "who-it-suits-heading")}
+                    eyebrow="Fit & Context"
+                  >
+                    Who it suits
+                  </SectionHeading>
+                  <ul className="mt-5 list-none space-y-3 p-0 text-sm text-text-body">
+                    {detail.audienceItems.map((item) => (
+                      <li key={item.id} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand-strong"
+                        >
+                          ✓
+                        </span>
+                        <span>{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {detail.problemItems.length > 0 ? (
+                <div className="rounded-xl border border-border-subtle bg-surface p-7 shadow-card">
+                  <p className="t-eyebrow mb-2">Challenges Addressed</p>
+                  <h3
+                    className="ds-h3 m-0"
+                    id={
+                      detail.audienceItems.length === 0
+                        ? sid(idPrefix, "who-it-suits-heading")
+                        : sid(idPrefix, "problems-heading")
+                    }
+                  >
+                    Problems we help with
+                  </h3>
+                  <ul className="mt-5 list-none space-y-3 p-0 text-sm text-text-body">
+                    {detail.problemItems.map((item) => (
+                      <li key={item.id} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
+                        />
+                        <span>{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
           </Container>
         </Section>
       )}
 
+      {/* Scope Options Bento Cards */}
       {detail.scopeOptions.length > 0 ? (
         <Section
           as="section"
@@ -190,29 +227,41 @@ export function ServiceDetailPage({
               level={headingLevel === 1 ? 2 : 3}
               visualLevel={2}
               id={sid(idPrefix, "scope-options-heading")}
+              eyebrow="Scoping Flexibility"
               description="These are scoping options for discussion — not fixed packages. Exact inclusions are agreed in the proposal."
             >
               Scope options
             </SectionHeading>
-            <ul className="mt-10 grid list-none gap-8 p-0 lg:grid-cols-2">
-              {detail.scopeOptions.map((option) => (
+            <ul className="mt-10 grid list-none gap-6 p-0 lg:grid-cols-2">
+              {detail.scopeOptions.map((option, index) => (
                 <li
                   key={option.id}
-                  className="min-w-0 border-t border-border-subtle pt-6"
+                  className="ds-transition flex min-w-0 flex-col justify-between rounded-xl border border-border-subtle bg-surface p-7 shadow-card hover:border-brand-border-hover"
                 >
-                  <h3 className="ds-h3 m-0">{option.title}</h3>
-                  <p className="mt-3 m-0 text-text-body">{option.purpose}</p>
-                  {option.examples.length > 0 ? (
-                    <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-text-body">
-                      {option.examples.map((example) => (
-                        <li key={example}>{example}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <p className="mt-3 m-0 text-sm text-text-muted">
-                    <span className="font-semibold text-ink">
-                      Not automatic.{" "}
-                    </span>
+                  <div>
+                    <span className="t-eyebrow">Option 0{index + 1}</span>
+                    <h3 className="ds-h3 mt-2 m-0">{option.title}</h3>
+                    <p className="mt-3 m-0 text-sm leading-relaxed text-text-body">
+                      {option.purpose}
+                    </p>
+                    {option.examples.length > 0 ? (
+                      <ul className="mt-4 list-none space-y-2 p-0 text-sm text-text-body">
+                        {option.examples.map((example) => (
+                          <li key={example} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-0.5 font-bold text-success-vivid"
+                            >
+                              ✓
+                            </span>
+                            <span>{example}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                  <p className="mt-5 m-0 rounded-md border border-border-subtle bg-surface-muted p-3 text-xs leading-relaxed text-text-muted">
+                    <span className="font-bold text-ink">Not automatic: </span>
                     {option.notIncluded}
                   </p>
                 </li>
@@ -222,6 +271,7 @@ export function ServiceDetailPage({
         </Section>
       ) : null}
 
+      {/* Deliverable Groups */}
       {detail.deliverableGroups.length > 0 ? (
         <Section
           as="section"
@@ -234,18 +284,30 @@ export function ServiceDetailPage({
               level={headingLevel === 1 ? 2 : 3}
               visualLevel={2}
               id={sid(idPrefix, "deliverables-heading")}
+              eyebrow="Tangible Outputs"
             >
               What you may receive
             </SectionHeading>
-            <ul className="mt-10 grid list-none gap-8 p-0 lg:grid-cols-2">
+            <ul className="mt-10 grid list-none gap-6 p-0 lg:grid-cols-2">
               {detail.deliverableGroups.map((group) => (
-                <li key={group.id} className="min-w-0">
-                  <h3 className="m-0 text-base font-semibold text-ink">
+                <li
+                  key={group.id}
+                  className="min-w-0 rounded-xl border border-border-subtle bg-surface p-7 shadow-soft"
+                >
+                  <h3 className="m-0 text-base font-bold text-ink">
                     {group.title}
                   </h3>
-                  <ul className="mt-3 list-disc space-y-1 pl-5 text-text-body">
+                  <ul className="mt-4 list-none space-y-2.5 p-0 text-sm text-text-body">
                     {group.items.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 font-bold text-success-vivid"
+                        >
+                          ✓
+                        </span>
+                        <span>{item}</span>
+                      </li>
                     ))}
                   </ul>
                 </li>
@@ -255,6 +317,7 @@ export function ServiceDetailPage({
         </Section>
       ) : null}
 
+      {/* Illustrative Studio Showcase Example */}
       {detail.illustrativeExample ? (
         <Section
           as="section"
@@ -262,53 +325,65 @@ export function ServiceDetailPage({
           id={sid(idPrefix, "example")}
           aria-labelledby={sid(idPrefix, "example-heading")}
         >
-          <Container width="reading">
-            <p className="m-0 text-sm font-medium text-text-muted">
-              {detail.illustrativeExample.label}
-            </p>
-            <SectionHeading
-              level={headingLevel === 1 ? 2 : 3}
-              visualLevel={2}
-              id={sid(idPrefix, "example-heading")}
-              description={detail.illustrativeExample.description}
-            >
-              {detail.illustrativeExample.title}
-            </SectionHeading>
-            {detail.illustrativeExample.points.length > 0 ? (
-              <ul className="mt-6 list-disc space-y-2 pl-5 text-text-body">
-                {detail.illustrativeExample.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            ) : null}
-            {detail.illustrativeExample.visualVariant ===
-            "websites-catalogue-comparison" ? (
-              <WebsitesCatalogueComparison />
-            ) : null}
-            {detail.illustrativeExample.visualVariant ===
-            "web-mobile-task-comparison" ? (
-              <WebMobileTaskComparison />
-            ) : null}
-            {detail.illustrativeExample.visualVariant ===
-            "business-ops-panel" ? (
-              <BusinessOpsPanel />
-            ) : null}
-            {detail.illustrativeExample.visualVariant ===
-            "ai-automation-workflow" ? (
-              <AiAutomationWorkflow />
-            ) : null}
-            {detail.illustrativeExample.visualVariant ===
-            "custom-software-guide" ? (
-              <CustomSoftwareGuide />
-            ) : null}
-            {detail.illustrativeExample.visualVariant ===
-            "ui-ux-form-states" ? (
-              <UiUxFormStatesExample />
-            ) : null}
+          <Container>
+            <div className="rounded-xl border border-border-subtle bg-surface-muted p-6 shadow-card sm:p-8 lg:p-10">
+              <SectionHeading
+                level={headingLevel === 1 ? 2 : 3}
+                visualLevel={2}
+                id={sid(idPrefix, "example-heading")}
+                eyebrow={detail.illustrativeExample.label}
+                description={detail.illustrativeExample.description}
+              >
+                {detail.illustrativeExample.title}
+              </SectionHeading>
+              {detail.illustrativeExample.points.length > 0 ? (
+                <ul className="mt-5 grid list-none gap-3 p-0 text-sm text-text-body sm:grid-cols-2">
+                  {detail.illustrativeExample.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 rounded-md border border-border-subtle bg-surface p-3.5"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 font-bold text-brand-strong"
+                      >
+                        •
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {detail.illustrativeExample.visualVariant ===
+              "websites-catalogue-comparison" ? (
+                <WebsitesCatalogueComparison />
+              ) : null}
+              {detail.illustrativeExample.visualVariant ===
+              "web-mobile-task-comparison" ? (
+                <WebMobileTaskComparison />
+              ) : null}
+              {detail.illustrativeExample.visualVariant ===
+              "business-ops-panel" ? (
+                <BusinessOpsPanel />
+              ) : null}
+              {detail.illustrativeExample.visualVariant ===
+              "ai-automation-workflow" ? (
+                <AiAutomationWorkflow />
+              ) : null}
+              {detail.illustrativeExample.visualVariant ===
+              "custom-software-guide" ? (
+                <CustomSoftwareGuide />
+              ) : null}
+              {detail.illustrativeExample.visualVariant ===
+              "ui-ux-form-states" ? (
+                <UiUxFormStatesExample />
+              ) : null}
+            </div>
           </Container>
         </Section>
       ) : null}
 
+      {/* Related Work */}
       {detail.relatedWork.length > 0 ? (
         <Section
           as="section"
@@ -316,23 +391,27 @@ export function ServiceDetailPage({
           id={sid(idPrefix, "related-work")}
           aria-labelledby={sid(idPrefix, "related-work-heading")}
         >
-          <Container width="reading">
+          <Container>
             <SectionHeading
               level={headingLevel === 1 ? 2 : 3}
               visualLevel={2}
               id={sid(idPrefix, "related-work-heading")}
+              eyebrow="Portfolio Evidence"
             >
               Related work
             </SectionHeading>
-            <ul className="mt-6 list-none space-y-4 p-0">
+            <ul className="mt-8 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {detail.relatedWork.map((item) => (
-                <li key={item.id}>
+                <li
+                  key={item.id}
+                  className="rounded-xl border border-border-subtle bg-surface p-6 shadow-soft"
+                >
                   {item.href ? (
                     <TextLink href={item.href}>{item.title}</TextLink>
                   ) : (
-                    <span className="font-medium text-ink">{item.title}</span>
+                    <span className="font-bold text-ink">{item.title}</span>
                   )}
-                  <span className="mt-1 block text-sm text-text-muted">
+                  <span className="mt-2 block font-mono text-xs text-text-muted">
                     {item.workStatusLabel}
                   </span>
                 </li>
@@ -342,6 +421,7 @@ export function ServiceDetailPage({
         </Section>
       ) : null}
 
+      {/* Delivery Stages */}
       {detail.deliveryStages.length > 0 ? (
         <Section
           as="section"
@@ -349,22 +429,28 @@ export function ServiceDetailPage({
           id={sid(idPrefix, "delivery")}
           aria-labelledby={sid(idPrefix, "delivery-heading")}
         >
-          <Container width="reading">
+          <Container>
             <SectionHeading
               level={headingLevel === 1 ? 2 : 3}
               visualLevel={2}
               id={sid(idPrefix, "delivery-heading")}
+              eyebrow="Execution Path"
             >
               How delivery usually works
             </SectionHeading>
-            <ol className="mt-8 list-none space-y-6 p-0">
+            <ol className="mt-10 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {detail.deliveryStages.map((stage, index) => (
-                <li key={stage.id} className="min-w-0">
-                  <p className="m-0 text-sm font-medium text-text-muted">
-                    Step {index + 1}
+                <li
+                  key={stage.id}
+                  className="min-w-0 rounded-xl border border-border-subtle bg-surface p-6 shadow-soft"
+                >
+                  <span className="inline-flex size-8 items-center justify-center rounded-sm border border-brand-border bg-brand-tint font-mono text-xs font-bold text-brand-strong">
+                    0{index + 1}
+                  </span>
+                  <h3 className="ds-h3 mt-4 m-0">{stage.title}</h3>
+                  <p className="mt-2.5 m-0 text-sm leading-relaxed text-text-body">
+                    {stage.description}
                   </p>
-                  <h3 className="ds-h3 mt-1 m-0">{stage.title}</h3>
-                  <p className="mt-2 m-0 text-text-body">{stage.description}</p>
                 </li>
               ))}
             </ol>
@@ -372,118 +458,156 @@ export function ServiceDetailPage({
         </Section>
       ) : null}
 
-      {detail.clientInputs.length > 0 ? (
-        <Section
-          as="section"
-          surface="muted"
-          id={sid(idPrefix, "inputs")}
-          aria-labelledby={sid(idPrefix, "inputs-heading")}
-        >
-          <Container width="reading">
-            <SectionHeading
-              level={headingLevel === 1 ? 2 : 3}
-              visualLevel={2}
-              id={sid(idPrefix, "inputs-heading")}
-            >
-              What we need from you
-            </SectionHeading>
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-text-body">
-              {detail.clientInputs.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      ) : null}
-
-      {(detail.boundaries.length > 0 ||
+      {/* Inputs & Boundaries */}
+      {(detail.clientInputs.length > 0 ||
+        detail.boundaries.length > 0 ||
         detail.recurringCostNotes.length > 0) && (
         <Section
           as="section"
-          surface="light"
-          id={sid(idPrefix, "boundaries")}
-          aria-labelledby={sid(idPrefix, "boundaries-heading")}
+          surface="muted"
+          id={
+            detail.clientInputs.length > 0
+              ? sid(idPrefix, "inputs")
+              : sid(idPrefix, "boundaries")
+          }
+          aria-labelledby={
+            detail.clientInputs.length > 0
+              ? sid(idPrefix, "inputs-heading")
+              : sid(idPrefix, "boundaries-heading")
+          }
         >
-          <Container width="reading">
-            <SectionHeading
-              level={headingLevel === 1 ? 2 : 3}
-              visualLevel={2}
-              id={sid(idPrefix, "boundaries-heading")}
-            >
-              Boundaries and ongoing costs
-            </SectionHeading>
-            {detail.boundaries.length > 0 ? (
-              <ul className="mt-6 list-disc space-y-2 pl-5 text-text-body">
-                {detail.boundaries.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : null}
-            {detail.recurringCostNotes.length > 0 ? (
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-text-body">
-                {detail.recurringCostNotes.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : null}
+          <Container>
+            <div className="grid gap-8 lg:grid-cols-2">
+              {detail.clientInputs.length > 0 ? (
+                <div className="rounded-xl border border-border-subtle bg-surface p-7 shadow-soft">
+                  <SectionHeading
+                    level={headingLevel === 1 ? 2 : 3}
+                    visualLevel={3}
+                    id={sid(idPrefix, "inputs-heading")}
+                    eyebrow="Preparation"
+                  >
+                    What we need from you
+                  </SectionHeading>
+                  <ul className="mt-5 list-none space-y-2.5 p-0 text-sm text-text-body">
+                    {detail.clientInputs.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 font-bold text-brand-strong"
+                        >
+                          ✓
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {(detail.boundaries.length > 0 ||
+                detail.recurringCostNotes.length > 0) && (
+                <div
+                  id={
+                    detail.clientInputs.length > 0
+                      ? sid(idPrefix, "boundaries")
+                      : undefined
+                  }
+                  className="scroll-mt-28 rounded-xl border border-border-subtle bg-surface p-7 shadow-soft"
+                >
+                  <SectionHeading
+                    level={headingLevel === 1 ? 2 : 3}
+                    visualLevel={3}
+                    id={sid(idPrefix, "boundaries-heading")}
+                    eyebrow="Honest Scope"
+                  >
+                    Boundaries and ongoing costs
+                  </SectionHeading>
+                  {detail.boundaries.length > 0 ? (
+                    <ul className="mt-5 list-disc space-y-2 pl-5 text-sm text-text-body">
+                      {detail.boundaries.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {detail.recurringCostNotes.length > 0 ? (
+                    <ul className="mt-4 list-disc space-y-2 border-t border-border-subtle pt-4 pl-5 text-sm text-text-muted">
+                      {detail.recurringCostNotes.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              )}
+            </div>
           </Container>
         </Section>
       )}
 
+      {/* FAQs */}
       {detail.faqs.length > 0 ? (
         <Section
           as="section"
-          surface="muted"
+          surface="light"
           id={sid(idPrefix, "faqs")}
           aria-labelledby={sid(idPrefix, "faqs-heading")}
         >
-          <Container width="reading">
-            <SectionHeading
-              level={headingLevel === 1 ? 2 : 3}
-              visualLevel={2}
-              id={sid(idPrefix, "faqs-heading")}
-            >
-              Questions
-            </SectionHeading>
-            <div className="mt-8">
-              {detail.faqs.map((faq) => (
-                <FaqDisclosure
-                  key={faq.id}
-                  id={sid(idPrefix, faq.id)}
-                  question={faq.question}
+          <Container>
+            <div className="grid items-start gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-4 lg:sticky lg:top-28">
+                <SectionHeading
+                  level={headingLevel === 1 ? 2 : 3}
+                  visualLevel={2}
+                  id={sid(idPrefix, "faqs-heading")}
+                  eyebrow="Service FAQ"
                 >
-                  <p className="m-0 text-wrap">{faq.answer}</p>
-                </FaqDisclosure>
-              ))}
+                  Questions
+                </SectionHeading>
+              </div>
+              <div className="space-y-3 lg:col-span-8">
+                {detail.faqs.map((faq) => (
+                  <FaqDisclosure
+                    key={faq.id}
+                    id={sid(idPrefix, faq.id)}
+                    question={faq.question}
+                  >
+                    <p className="m-0 text-wrap">{faq.answer}</p>
+                  </FaqDisclosure>
+                ))}
+              </div>
             </div>
           </Container>
         </Section>
       ) : null}
 
+      {/* Related Services */}
       {detail.relatedServices.length > 0 ? (
         <Section
           as="section"
-          surface="light"
+          surface="muted"
           id={sid(idPrefix, "related-services")}
           aria-labelledby={sid(idPrefix, "related-services-heading")}
         >
-          <Container width="reading">
+          <Container>
             <SectionHeading
               level={headingLevel === 1 ? 2 : 3}
               visualLevel={2}
               id={sid(idPrefix, "related-services-heading")}
+              eyebrow="Adjacent Capabilities"
             >
               Related services
             </SectionHeading>
-            <ul className="mt-6 list-none space-y-4 p-0">
+            <ul className="mt-8 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {detail.relatedServices.map((item) => (
-                <li key={item.id} className="min-w-0">
+                <li
+                  key={item.id}
+                  className="ds-transition min-w-0 rounded-xl border border-border-subtle bg-surface p-6 shadow-soft hover:border-brand-border-hover"
+                >
                   {item.href ? (
-                    <TextLink href={item.href}>{item.title}</TextLink>
+                    <TextLink href={item.href}>{item.title} →</TextLink>
                   ) : (
-                    <span className="font-medium text-ink">{item.title}</span>
+                    <span className="font-bold text-ink">{item.title}</span>
                   )}
-                  <p className="mt-1 m-0 text-sm text-text-body">
+                  <p className="mt-2.5 m-0 text-sm leading-relaxed text-text-body">
                     {item.summary}
                   </p>
                 </li>
@@ -493,48 +617,55 @@ export function ServiceDetailPage({
         </Section>
       ) : null}
 
+      {/* Dark Closing CTA */}
       {detail.enquiryAction ? (
         <Section
           as="section"
-          surface="muted"
+          surface="dark"
           id={sid(idPrefix, "enquire")}
           aria-labelledby={sid(idPrefix, "enquire-heading")}
+          className="bg-grid-pattern-dark"
         >
-          <Container width="reading">
-            <SectionHeading
-              level={headingLevel === 1 ? 2 : 3}
-              visualLevel={2}
-              id={sid(idPrefix, "enquire-heading")}
-              description="Share the business need you want to improve. Exact scope is agreed after we understand your situation."
-            >
-              Next step
-            </SectionHeading>
-            <p className="mt-8 m-0">
-              <TrackedButtonLink
-                href={detail.enquiryAction.href}
-                variant="primary"
-                newTab={detail.enquiryAction.href.startsWith("https://")}
-                event={{
-                  name: "service_cta_clicked",
-                  routePath: `/services/${detail.slug}`,
-                  properties: {
-                    serviceKey: detail.slug,
-                    routeTemplate: "/services/[slug]",
-                    placement: "service-detail",
-                    outcome: "click",
-                  },
-                }}
+          <Container>
+            <div className="mx-auto max-w-2xl text-center">
+              <SectionHeading
+                level={headingLevel === 1 ? 2 : 3}
+                visualLevel={2}
+                id={sid(idPrefix, "enquire-heading")}
+                eyebrow="Start A Project"
+                tone="inverse"
+                align="center"
+                description="Share the business need you want to improve. Exact scope is agreed after we understand your situation."
               >
-                {detail.enquiryAction.label}
-              </TrackedButtonLink>
-            </p>
-            {(detail.enquiryAction.href.startsWith("mailto:") ||
-              detail.enquiryAction.href.startsWith("https://wa.me/")) && (
-              <p className="mt-4 m-0 text-sm text-text-muted">
-                Opening email or WhatsApp starts a conversation. It does not
-                submit an enquiry form or book a meeting.
+                Next step
+              </SectionHeading>
+              <p className="mt-8 m-0">
+                <TrackedButtonLink
+                  href={detail.enquiryAction.href}
+                  variant="primary"
+                  newTab={detail.enquiryAction.href.startsWith("https://")}
+                  event={{
+                    name: "service_cta_clicked",
+                    routePath: `/services/${detail.slug}`,
+                    properties: {
+                      serviceKey: detail.slug,
+                      routeTemplate: "/services/[slug]",
+                      placement: "service-detail",
+                      outcome: "click",
+                    },
+                  }}
+                >
+                  {detail.enquiryAction.label}
+                </TrackedButtonLink>
               </p>
-            )}
+              {(detail.enquiryAction.href.startsWith("mailto:") ||
+                detail.enquiryAction.href.startsWith("https://wa.me/")) && (
+                <p className="mt-4 m-0 text-xs text-text-inverse-muted">
+                  Opening email or WhatsApp starts a conversation. It does not
+                  submit an enquiry form or book a meeting.
+                </p>
+              )}
+            </div>
           </Container>
         </Section>
       ) : null}

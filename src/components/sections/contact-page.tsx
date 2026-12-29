@@ -20,7 +20,7 @@ export type ContactPageProps = {
 };
 
 /**
- * Contact page composition. Server Component.
+ * Modern SEYVIXA-style enterprise Contact page composition. Server Component.
  * Actions resolve to external channels only — never back to /contact.
  */
 export function ContactPage({
@@ -40,6 +40,7 @@ export function ContactPage({
         surface="light"
         id={`${idPrefix}contact-intro`}
         aria-labelledby={headingId}
+        className="bg-grid-pattern"
       >
         <Container>
           {showBreadcrumb ? (
@@ -49,46 +50,64 @@ export function ContactPage({
             />
           ) : null}
 
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
-            <div className="min-w-0 max-w-reading">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="min-w-0 lg:col-span-6">
               <SectionHeading
                 level={headingLevel}
                 visualLevel={1}
                 id={headingId}
+                eyebrow="Start A Project"
                 description={contact.introduction}
               >
                 {contact.heroTitle}
               </SectionHeading>
 
               {contact.serviceContext ? (
-                <p className="mt-4 m-0 text-sm font-medium text-text-muted">
-                  Interested in {contact.serviceContext.title}
+                <p className="mt-5 m-0 inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3.5 py-1.5 font-mono text-xs font-semibold text-brand-strong">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-brand"
+                  />
+                  <span>Interested in {contact.serviceContext.title}</span>
                 </p>
               ) : null}
             </div>
 
-            <div className="min-w-0" id={`${idPrefix}contact-methods`}>
+            <div
+              className="min-w-0 rounded-xl border border-border-subtle bg-surface p-6 shadow-card sm:p-8 lg:col-span-6"
+              id={`${idPrefix}contact-methods`}
+            >
+              <p className="t-eyebrow mb-2">Direct Channels</p>
               <h2 className="ds-h3 m-0">{contact.methodsHeading}</h2>
-              <p className="mt-3 m-0 text-sm text-text-body">
+              <p className="mt-2.5 m-0 text-sm leading-relaxed text-text-body">
                 {contact.methodsSupporting}
               </p>
 
               {contact.methods.length > 0 ? (
-                <ul className="mt-6 list-none space-y-6 p-0">
+                <ul className="mt-6 list-none space-y-4 p-0">
                   {contact.methods.map((method) => (
-                    <li key={method.id} className="min-w-0">
-                      <p className="m-0 text-sm font-semibold text-ink">
-                        {method.label}
-                      </p>
-                      <p className="mt-1 m-0 break-words text-text-body">
+                    <li
+                      key={method.id}
+                      className="min-w-0 rounded-lg border border-border-subtle bg-surface-muted p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="m-0 font-mono text-xs font-bold tracking-wider text-ink uppercase">
+                          {method.label}
+                        </p>
+                        <span className="rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[10px] font-semibold text-success">
+                          Confirmed Channel
+                        </span>
+                      </div>
+                      <p className="mt-2 m-0 break-words text-sm text-text-body">
                         {method.detail}
                       </p>
-                      <p className="mt-3 m-0">
+                      <p className="mt-4 m-0">
                         <TrackedButtonLink
                           href={method.href}
                           variant={
                             method.kind === "email" ? "primary" : "secondary"
                           }
+                          size="compact"
                           newTab={method.href.startsWith("https://")}
                           className="w-full sm:w-auto"
                           event={{
@@ -114,7 +133,7 @@ export function ContactPage({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-6 m-0 text-text-body">
+                <p className="mt-6 m-0 rounded-lg border border-border-subtle bg-surface-muted p-4 text-sm text-text-body">
                   Direct contact channels are not confirmed yet. Check back
                   shortly, or use the local gallery while channels are prepared.
                 </p>
@@ -124,67 +143,101 @@ export function ContactPage({
         </Container>
       </Section>
 
-      {contact.includeItems.length > 0 ? (
+      {/* Preparation, Next Steps & Data Use Bento Grid */}
+      {(contact.includeItems.length > 0 ||
+        Boolean(contact.nextStepsBody) ||
+        Boolean(contact.dataUseNotice)) && (
         <Section
           as="section"
           surface="muted"
           id={`${idPrefix}contact-include`}
           aria-labelledby={`${idPrefix}contact-include-heading`}
         >
-          <Container width="reading">
-            <h2 id={`${idPrefix}contact-include-heading`} className="ds-h2 m-0">
-              {contact.includeHeading}
-            </h2>
-            <ul className="mt-6 list-disc space-y-2 pl-5 text-text-body">
-              {contact.includeItems.map((item) => (
-                <li key={item.id}>{item.text}</li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      ) : null}
+          <Container>
+            <div className="grid gap-8 lg:grid-cols-12">
+              {contact.includeItems.length > 0 ? (
+                <div className="rounded-xl border border-border-subtle bg-surface p-7 shadow-card sm:p-8 lg:col-span-7">
+                  <p className="t-eyebrow mb-2">Helpful Context</p>
+                  <h2
+                    id={`${idPrefix}contact-include-heading`}
+                    className="ds-h2 m-0"
+                  >
+                    {contact.includeHeading}
+                  </h2>
+                  <ul className="mt-6 list-none space-y-3 p-0 text-sm text-text-body">
+                    {contact.includeItems.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex items-start gap-3 rounded-md border border-border-subtle bg-surface-muted p-3.5"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-ink"
+                        >
+                          ✓
+                        </span>
+                        <span>{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
-      {contact.nextStepsBody ? (
-        <Section
-          as="section"
-          surface="light"
-          id={`${idPrefix}contact-next`}
-          aria-labelledby={`${idPrefix}contact-next-heading`}
-        >
-          <Container width="reading">
-            <h2 id={`${idPrefix}contact-next-heading`} className="ds-h2 m-0">
-              {contact.nextStepsHeading}
-            </h2>
-            <p className="mt-4 m-0 text-text-body">{contact.nextStepsBody}</p>
-          </Container>
-        </Section>
-      ) : null}
+              <div className="flex flex-col gap-6 lg:col-span-5">
+                {contact.nextStepsBody ? (
+                  <div
+                    id={`${idPrefix}contact-next`}
+                    aria-labelledby={`${idPrefix}contact-next-heading`}
+                    className="rounded-xl border border-border-subtle bg-surface p-7 shadow-soft"
+                  >
+                    <p className="t-eyebrow mb-2">Response Flow</p>
+                    <h2
+                      id={`${idPrefix}contact-next-heading`}
+                      className="ds-h3 m-0"
+                    >
+                      {contact.nextStepsHeading}
+                    </h2>
+                    <p className="mt-3 m-0 text-sm leading-relaxed text-text-body">
+                      {contact.nextStepsBody}
+                    </p>
+                  </div>
+                ) : null}
 
-      {contact.dataUseNotice ? (
-        <Section
-          as="section"
-          surface="muted"
-          id={`${idPrefix}contact-data`}
-          aria-labelledby={`${idPrefix}contact-data-heading`}
-        >
-          <Container width="reading">
-            <h2 id={`${idPrefix}contact-data-heading`} className="ds-h2 m-0">
-              {contact.dataUseHeading}
-            </h2>
-            <p className="mt-4 m-0 text-text-body">{contact.dataUseNotice}</p>
-            {contact.privacyHref ? (
-              <p className="mt-4 m-0">
-                <TextLink href={contact.privacyHref}>Privacy</TextLink>
-              </p>
-            ) : null}
-            {contact.sensitiveNote ? (
-              <p className="mt-4 m-0 text-sm text-text-muted">
-                {contact.sensitiveNote}
-              </p>
-            ) : null}
+                {contact.dataUseNotice ? (
+                  <div
+                    id={`${idPrefix}contact-data`}
+                    aria-labelledby={`${idPrefix}contact-data-heading`}
+                    className="rounded-xl border border-border-subtle bg-surface p-7 shadow-soft"
+                  >
+                    <p className="t-eyebrow mb-2">Privacy &amp; Safety</p>
+                    <h2
+                      id={`${idPrefix}contact-data-heading`}
+                      className="ds-h3 m-0"
+                    >
+                      {contact.dataUseHeading}
+                    </h2>
+                    <p className="mt-3 m-0 text-sm leading-relaxed text-text-body">
+                      {contact.dataUseNotice}
+                    </p>
+                    {contact.privacyHref ? (
+                      <p className="mt-3 m-0 text-sm">
+                        <TextLink href={contact.privacyHref}>
+                          Read Privacy policy →
+                        </TextLink>
+                      </p>
+                    ) : null}
+                    {contact.sensitiveNote ? (
+                      <p className="mt-3 m-0 border-t border-border-subtle pt-3 text-xs text-text-muted">
+                        {contact.sensitiveNote}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </div>
           </Container>
         </Section>
-      ) : null}
+      )}
 
       {contact.faqs.length > 0 ? (
         <Section
@@ -193,20 +246,29 @@ export function ContactPage({
           id={`${idPrefix}contact-faqs`}
           aria-labelledby={`${idPrefix}contact-faqs-heading`}
         >
-          <Container width="reading">
-            <h2 id={`${idPrefix}contact-faqs-heading`} className="ds-h2 m-0">
-              {contact.faqHeading}
-            </h2>
-            <div className="mt-8">
-              {contact.faqs.map((faq) => (
-                <FaqDisclosure
-                  key={faq.id}
-                  id={`${idPrefix}${faq.id}`}
-                  question={faq.question}
+          <Container>
+            <div className="grid items-start gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-4 lg:sticky lg:top-28">
+                <SectionHeading
+                  level={2}
+                  visualLevel={2}
+                  id={`${idPrefix}contact-faqs-heading`}
+                  eyebrow="Enquiry FAQ"
                 >
-                  <p className="m-0">{faq.answer}</p>
-                </FaqDisclosure>
-              ))}
+                  {contact.faqHeading}
+                </SectionHeading>
+              </div>
+              <div className="space-y-3 lg:col-span-8">
+                {contact.faqs.map((faq) => (
+                  <FaqDisclosure
+                    key={faq.id}
+                    id={`${idPrefix}${faq.id}`}
+                    question={faq.question}
+                  >
+                    <p className="m-0">{faq.answer}</p>
+                  </FaqDisclosure>
+                ))}
+              </div>
             </div>
           </Container>
         </Section>
@@ -220,10 +282,13 @@ export function ContactPage({
           aria-labelledby={`${idPrefix}contact-form-heading`}
         >
           <Container width="reading">
-            <h2 id={`${idPrefix}contact-form-heading`} className="ds-h2 m-0">
-              Project enquiry form
-            </h2>
-            <div className="mt-8">{formSlot}</div>
+            <div className="rounded-xl border border-border-subtle bg-surface p-7 shadow-card sm:p-10">
+              <p className="t-eyebrow mb-2">Structured Brief</p>
+              <h2 id={`${idPrefix}contact-form-heading`} className="ds-h2 m-0">
+                Project enquiry form
+              </h2>
+              <div className="mt-8">{formSlot}</div>
+            </div>
           </Container>
         </Section>
       ) : null}

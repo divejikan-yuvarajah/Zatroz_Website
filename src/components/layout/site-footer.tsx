@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/layout/home-link";
 import { Container } from "@/components/ui/container";
-import { TextLink } from "@/components/ui/text-link";
 import type { PublicContactLink, SiteBrand } from "@/config/brand";
 import type { FooterNavigation, NavDestination } from "@/config/navigation";
 import {
@@ -13,9 +13,8 @@ import { cn } from "@/lib/cn";
 
 function FooterPlannedLabel({ label }: { label: string }) {
   return (
-    <span className="inline-flex min-h-11 max-w-full items-center break-words text-base text-text-inverse-muted">
-      {label}{" "}
-      <span className="font-normal text-text-inverse-muted">(Planned)</span>
+    <span className="inline-flex min-h-8 max-w-full items-center break-words text-sm text-text-muted/75">
+      {label} <span className="ml-1 font-normal">(Planned)</span>
     </span>
   );
 }
@@ -25,10 +24,22 @@ function FooterNavLink({ item }: { item: NavDestination }) {
     return <FooterPlannedLabel label={item.label} />;
   }
 
+  const isHash = item.path.startsWith("#");
+  const classes =
+    "ds-transition inline-flex min-h-8 items-center break-words text-sm text-text-muted no-underline hover:text-ink";
+
+  if (isHash) {
+    return (
+      <a href={item.path} className={classes}>
+        {item.label}
+      </a>
+    );
+  }
+
   return (
-    <TextLink href={item.path} surface="inverse" className="break-words">
+    <Link href={item.path} className={classes}>
       {item.label}
-    </TextLink>
+    </Link>
   );
 }
 
@@ -47,10 +58,13 @@ function FooterNavList({
 
   return (
     <div>
-      <h3 id={headingId} className="text-base font-semibold text-text-inverse">
+      <h3
+        id={headingId}
+        className="m-0 text-xs font-semibold tracking-wider text-ink uppercase"
+      >
         {heading}
       </h3>
-      <ul className="mt-3 list-none space-y-1 p-0" aria-labelledby={headingId}>
+      <ul className="mt-4 list-none space-y-2 p-0" aria-labelledby={headingId}>
         {items.map((item) => (
           <li key={item.id} className="min-w-0">
             <FooterNavLink item={item} />
@@ -74,17 +88,31 @@ function FooterContactList({
 
   return (
     <div>
-      <h3 id={headingId} className="text-base font-semibold text-text-inverse">
+      <h3
+        id={headingId}
+        className="m-0 text-xs font-semibold tracking-wider text-ink uppercase"
+      >
         Contact
       </h3>
-      <ul className="mt-3 list-none space-y-1 p-0" aria-labelledby={headingId}>
-        {links.map((link) => (
-          <li key={link.id} className="min-w-0">
-            <TextLink href={link.href} surface="inverse" className="break-all">
-              {link.label}
-            </TextLink>
-          </li>
-        ))}
+      <ul className="mt-4 list-none space-y-2 p-0" aria-labelledby={headingId}>
+        {links.map((link) => {
+          const opensNewTab = link.href.startsWith("https://");
+          return (
+            <li key={link.id} className="min-w-0">
+              <a
+                href={link.href}
+                target={opensNewTab ? "_blank" : undefined}
+                rel={opensNewTab ? "noopener noreferrer" : undefined}
+                className="ds-transition inline-flex min-h-8 items-center gap-1 break-all text-sm text-text-muted no-underline hover:text-ink"
+              >
+                <span>{link.label}</span>
+                {opensNewTab ? (
+                  <span className="sr-only"> (opens in a new tab)</span>
+                ) : null}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -101,8 +129,8 @@ export type SiteFooterContentProps = {
 };
 
 /**
- * Presentational footer body. Does not render a footer landmark so the
- * gallery can reuse it without a second contentinfo landmark.
+ * Presentational SEYVIXA-style enterprise SaaS footer body.
+ * Does not render a footer landmark so the gallery can reuse it cleanly.
  */
 export function SiteFooterContent({
   brand = getPublicSiteBrand(),
@@ -121,23 +149,58 @@ export function SiteFooterContent({
     contactLinks.length > 0 || navigation.policies.length > 0;
 
   return (
-    <div className={cn("py-section text-text-inverse-body", className)}>
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-          <p className="m-0">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center font-semibold text-text-inverse"
-              aria-label={`${brand.name} home`}
-            >
-              {brand.name}
-            </Link>
+    <div className={cn("pt-16 pb-12 text-text-body", className)}>
+      <div className="grid grid-cols-2 gap-8 border-b border-border-subtle pb-12 md:grid-cols-5 lg:gap-12">
+        {/* Brand 2-column intro */}
+        <div className="col-span-2 min-w-0 space-y-4">
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-2.5 text-ink no-underline"
+            aria-label={`${brand.name} home`}
+          >
+            <BrandMark size="lg" />
+            <span className="inline-flex items-center gap-1.5">
+              <span className="text-xl font-extrabold tracking-[0.06em] uppercase">
+                {brand.name}
+              </span>
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-brand"
+              />
+            </span>
+          </Link>
+
+          <p className="t-eyebrow">
+            Software Studio · Digital Systems &amp; Reviewed Workflows
           </p>
+
           {showDescription ? (
-            <p className="mt-3 max-w-reading text-text-inverse-body">
+            <p className="max-w-sm text-sm leading-relaxed text-text-muted">
               {brand.description.text}
             </p>
-          ) : null}
+          ) : (
+            <p className="max-w-sm text-sm leading-relaxed text-text-muted">
+              Websites, web &amp; mobile applications, business systems, and
+              human-reviewed automation shaped around real business operations.
+            </p>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-border-subtle bg-surface-muted px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-success-vivid"
+              />
+              Scoped Delivery
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-border-subtle bg-surface-muted px-2.5 py-1 font-mono text-[11px] font-medium text-ink">
+              <span
+                aria-hidden="true"
+                className="size-2 rounded-full bg-brand"
+              />
+              Human-Reviewed Workflows
+            </span>
+          </div>
         </div>
 
         <FooterNavList
@@ -151,20 +214,29 @@ export function SiteFooterContent({
           items={navigation.services}
         />
         {showContactColumn ? (
-          <div className="flex min-w-0 flex-col gap-10">
+          <div className="flex min-w-0 flex-col gap-8">
             <FooterContactList headingId={contactId} links={contactLinks} />
             <FooterNavList
               headingId={policiesId}
-              heading="Policies"
+              heading="Legal"
               items={navigation.policies}
             />
           </div>
         ) : null}
       </div>
 
-      <p className="mt-10 border-t border-border-inverse pt-6 text-sm text-text-inverse-muted">
-        {`© ${copyrightYear} ${brand.name}`}
-      </p>
+      <div className="flex flex-col items-center justify-between gap-4 pt-8 text-center text-xs text-text-muted sm:flex-row sm:text-left">
+        <p className="m-0">{`© ${copyrightYear} ${brand.name}. All rights reserved.`}</p>
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:justify-end">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
+            <span
+              aria-hidden="true"
+              className="size-1.5 rounded-full bg-success-vivid"
+            />
+            Accepting project enquiries
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
@@ -172,7 +244,7 @@ export function SiteFooterContent({
 /** Live site footer landmark. Server Component. */
 export function SiteFooter() {
   return (
-    <footer className="bg-ink">
+    <footer className="border-t border-border-subtle bg-surface">
       <Container>
         <SiteFooterContent />
       </Container>

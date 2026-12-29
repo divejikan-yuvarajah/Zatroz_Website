@@ -4,9 +4,9 @@ import { cn } from "@/lib/cn";
 export type SectionSurface = "light" | "muted" | "dark";
 
 const surfaceClass: Record<SectionSurface, string> = {
-  light: "bg-canvas text-text-body",
-  muted: "bg-surface-muted text-text-body",
-  dark: "bg-ink text-text-inverse-body [&_h1]:text-text-inverse [&_h2]:text-text-inverse [&_h3]:text-text-inverse",
+  light: "border-b border-border-subtle bg-canvas text-text-body",
+  muted: "border-b border-border-subtle bg-surface-muted text-text-body",
+  dark: "border-b border-border-inverse bg-ink text-text-inverse-body [&_h1]:text-text-inverse [&_h2]:text-text-inverse [&_h3]:text-text-inverse",
 };
 
 export type SectionProps = {

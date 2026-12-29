@@ -40,7 +40,7 @@ export function CustomSoftwareGuide() {
         </p>
 
         <div
-          className="mt-4 hidden overflow-x-auto overscroll-x-contain lg:block"
+          className="mt-4 hidden overflow-x-auto overscroll-x-contain rounded-lg border border-border-subtle bg-surface shadow-soft lg:block"
           role="region"
           aria-label="Approach comparison table"
           tabIndex={0}
@@ -51,57 +51,71 @@ export function CustomSoftwareGuide() {
               developing tailored software
             </caption>
             <thead>
-              <tr className="border-b border-border-subtle">
-                <th scope="col" className="py-2 pr-4 font-semibold text-ink">
+              <tr className="border-b border-border-subtle bg-surface-muted">
+                <th
+                  scope="col"
+                  className="px-4 py-3 font-mono text-xs font-bold tracking-wider text-ink uppercase"
+                >
                   Approach
                 </th>
-                <th scope="col" className="py-2 pr-4 font-semibold text-ink">
+                <th
+                  scope="col"
+                  className="px-4 py-3 font-mono text-xs font-bold tracking-wider text-ink uppercase"
+                >
                   Fit
                 </th>
-                <th scope="col" className="py-2 pr-4 font-semibold text-ink">
+                <th
+                  scope="col"
+                  className="px-4 py-3 font-mono text-xs font-bold tracking-wider text-ink uppercase"
+                >
                   Trade-offs
                 </th>
-                <th scope="col" className="py-2 font-semibold text-ink">
+                <th
+                  scope="col"
+                  className="px-4 py-3 font-mono text-xs font-bold tracking-wider text-ink uppercase"
+                >
                   Information needed
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-border-subtle">
               {rows.map((row) => (
-                <tr
-                  key={row.approach}
-                  className="border-b border-border-subtle align-top"
-                >
-                  <th scope="row" className="py-3 pr-4 font-medium text-ink">
+                <tr key={row.approach} className="align-top">
+                  <th
+                    scope="row"
+                    className="px-4 py-3.5 font-semibold text-ink"
+                  >
                     {row.approach}
                   </th>
-                  <td className="py-3 pr-4 text-text-body">{row.fit}</td>
-                  <td className="py-3 pr-4 text-text-body">{row.tradeoffs}</td>
-                  <td className="py-3 text-text-body">{row.needed}</td>
+                  <td className="px-4 py-3.5 text-text-body">{row.fit}</td>
+                  <td className="px-4 py-3.5 text-text-body">
+                    {row.tradeoffs}
+                  </td>
+                  <td className="px-4 py-3.5 text-text-body">{row.needed}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <ul className="mt-6 grid list-none gap-4 p-0 lg:hidden">
+        <ul className="mt-5 grid list-none gap-4 p-0 lg:hidden">
           {rows.map((row) => (
             <li
               key={`stack-${row.approach}`}
-              className="border-t border-border-subtle pt-4"
+              className="rounded-lg border border-border-subtle bg-surface p-4 shadow-soft"
             >
-              <p className="m-0 font-semibold text-ink">{row.approach}</p>
+              <p className="m-0 font-bold text-ink">{row.approach}</p>
               <p className="mt-2 m-0 text-sm text-text-body">
-                <span className="font-medium text-ink">Fit. </span>
+                <span className="font-semibold text-ink">Fit: </span>
                 {row.fit}
               </p>
               <p className="mt-2 m-0 text-sm text-text-body">
-                <span className="font-medium text-ink">Trade-offs. </span>
+                <span className="font-semibold text-ink">Trade-offs: </span>
                 {row.tradeoffs}
               </p>
               <p className="mt-2 m-0 text-sm text-text-body">
-                <span className="font-medium text-ink">
-                  Information needed.{" "}
+                <span className="font-semibold text-ink">
+                  Information needed:{" "}
                 </span>
                 {row.needed}
               </p>
@@ -117,38 +131,32 @@ export function CustomSoftwareGuide() {
           certifications shown.
         </p>
 
-        <ol className="mt-4 grid list-none gap-3 p-0 md:grid-cols-3">
-          <li className="rounded-md border border-border-subtle bg-canvas p-4">
-            <p className="m-0 text-xs font-medium text-text-muted">
-              Approved existing system
-            </p>
-            <p className="mt-2 m-0 font-semibold text-ink">Source records</p>
-            <p className="mt-1 m-0 text-sm text-text-body">
+        <ol className="mt-4 grid list-none gap-4 p-0 md:grid-cols-3">
+          <li className="rounded-lg border border-border-subtle bg-surface p-5 shadow-soft">
+            <p className="t-eyebrow m-0">01 · Existing System</p>
+            <p className="mt-2 m-0 font-bold text-ink">Source records</p>
+            <p className="mt-1.5 m-0 text-sm text-text-body">
               Sample: orders or tickets you already keep elsewhere.
             </p>
           </li>
-          <li className="rounded-md border border-border-subtle bg-canvas p-4">
-            <p className="m-0 text-xs font-medium text-text-muted">
-              Tailored application
-            </p>
-            <p className="mt-2 m-0 font-semibold text-ink">Agreed workflow</p>
-            <p className="mt-1 m-0 text-sm text-text-body">
+          <li className="rounded-lg border border-brand-border bg-surface p-5 shadow-soft">
+            <p className="t-eyebrow m-0">02 · Tailored Application</p>
+            <p className="mt-2 m-0 font-bold text-ink">Agreed workflow</p>
+            <p className="mt-1.5 m-0 text-sm text-text-body">
               Sample: apply your rules, then pause for a person when needed.
             </p>
           </li>
-          <li className="rounded-md border border-border-subtle bg-canvas p-4">
-            <p className="m-0 text-xs font-medium text-text-muted">
-              Reporting or notification
-            </p>
-            <p className="mt-2 m-0 font-semibold text-ink">Destination</p>
-            <p className="mt-1 m-0 text-sm text-text-body">
+          <li className="rounded-lg border border-border-subtle bg-surface p-5 shadow-soft">
+            <p className="t-eyebrow m-0">03 · Output Surface</p>
+            <p className="mt-2 m-0 font-bold text-ink">Destination</p>
+            <p className="mt-1.5 m-0 text-sm text-text-body">
               Sample: a report view or message your team agreed to receive.
             </p>
           </li>
         </ol>
 
-        <p className="mt-4 m-0 rounded-md border border-border-subtle bg-surface-muted px-4 py-3 text-sm text-text-body">
-          <span className="font-semibold text-ink">Human review. </span>
+        <p className="mt-4 m-0 rounded-lg border border-brand-border bg-brand-soft/60 px-4 py-3 text-sm text-text-body">
+          <span className="font-bold text-ink">Human review: </span>
           Where an automated update would be risky, a named person confirms
           before the destination changes. This diagram does not call any live
           API.
